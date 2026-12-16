@@ -1,0 +1,2624 @@
+{
+  "interfaceTypes": {},
+  "sharedPropertyTypes": {},
+  "objectTypes": {
+    "CalendarEvent": {
+      "objectType": {
+        "apiName": "CalendarEvent",
+        "displayName": "Calendar Event",
+        "pluralDisplayName": "",
+        "primaryKey": "eventId",
+        "titleProperty": "eventId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "eventId": {
+            "displayName": "eventId",
+            "rid": "ri.CalendarEvent.eventId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.CalendarEvent",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.CalendarEvent.chosei-decision-yotei-event.ChoseiDecision",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "choseiDecisions",
+          "displayName": "ChoseiDecisions",
+          "objectTypeApiName": "ChoseiDecision"
+        }
+      ]
+    },
+    "Person": {
+      "objectType": {
+        "apiName": "Person",
+        "displayName": "Person",
+        "pluralDisplayName": "",
+        "primaryKey": "personId",
+        "titleProperty": "personId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "personId": {
+            "displayName": "personId",
+            "rid": "ri.Person.personId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Person",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.Person.chosei-participant-person.ChoseiParticipant",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "choseiParticipations",
+          "displayName": "ChoseiParticipations",
+          "objectTypeApiName": "ChoseiParticipant"
+        }
+      ]
+    },
+    "ChoseiRequest": {
+      "objectType": {
+        "apiName": "ChoseiRequest",
+        "displayName": "Chosei Request",
+        "pluralDisplayName": "",
+        "primaryKey": "requestId",
+        "titleProperty": "title",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.ChoseiRequest.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "title": {
+            "displayName": "Title",
+            "rid": "ri.ChoseiRequest.title",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "organizerHandle": {
+            "displayName": "OrganizerHandle",
+            "rid": "ri.ChoseiRequest.organizerHandle",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "durationMinutes": {
+            "displayName": "DurationMinutes",
+            "rid": "ri.ChoseiRequest.durationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.ChoseiRequest.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "answerDeadlineAt": {
+            "displayName": "AnswerDeadlineAt",
+            "rid": "ri.ChoseiRequest.answerDeadlineAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "createdAt": {
+            "displayName": "CreatedAt",
+            "rid": "ri.ChoseiRequest.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.ChoseiRequest.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recurrence": {
+            "displayName": "Recurrence",
+            "rid": "ri.ChoseiRequest.recurrence",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recurrenceCount": {
+            "displayName": "RecurrenceCount",
+            "rid": "ri.ChoseiRequest.recurrenceCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "updatedAt": {
+            "displayName": "UpdatedAt",
+            "rid": "ri.ChoseiRequest.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ChoseiRequest",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-slots.CandidateSlot",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "slots",
+          "displayName": "Slots",
+          "objectTypeApiName": "CandidateSlot"
+        },
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-availabilities.Availability",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "availabilities",
+          "displayName": "Availabilities",
+          "objectTypeApiName": "Availability"
+        },
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-decisions.ChoseiDecision",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "decisions",
+          "displayName": "Decisions",
+          "objectTypeApiName": "ChoseiDecision"
+        },
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-invitations.ChoseiInvitation",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "invitations",
+          "displayName": "Invitations",
+          "objectTypeApiName": "ChoseiInvitation"
+        },
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-participants.ChoseiParticipant",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "participants",
+          "displayName": "Participants",
+          "objectTypeApiName": "ChoseiParticipant"
+        },
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-reminders.ChoseiReminder",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "reminders",
+          "displayName": "Reminders",
+          "objectTypeApiName": "ChoseiReminder"
+        }
+      ]
+    },
+    "CandidateSlot": {
+      "objectType": {
+        "apiName": "CandidateSlot",
+        "displayName": "Candidate Slot",
+        "pluralDisplayName": "",
+        "primaryKey": "slotId",
+        "titleProperty": "slotId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "slotId": {
+            "displayName": "SlotId",
+            "rid": "ri.CandidateSlot.slotId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.CandidateSlot.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "startsAt": {
+            "displayName": "StartsAt",
+            "rid": "ri.CandidateSlot.startsAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "durationMinutes": {
+            "displayName": "DurationMinutes",
+            "rid": "ri.CandidateSlot.durationMinutes",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.CandidateSlot.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.CandidateSlot.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.CandidateSlot",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-slots.CandidateSlot",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        },
+        {
+          "linkTypeRid": "ri.CandidateSlot.chosei-slot-availabilities.Availability",
+          "status": "ACTIVE",
+          "cardinality": "MANY",
+          "apiName": "availabilities",
+          "displayName": "Availabilities",
+          "objectTypeApiName": "Availability"
+        }
+      ]
+    },
+    "Availability": {
+      "objectType": {
+        "apiName": "Availability",
+        "displayName": "Availability",
+        "pluralDisplayName": "",
+        "primaryKey": "availabilityId",
+        "titleProperty": "availabilityId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "availabilityId": {
+            "displayName": "AvailabilityId",
+            "rid": "ri.Availability.availabilityId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.Availability.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "slotId": {
+            "displayName": "SlotId",
+            "rid": "ri.Availability.slotId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "participantHandle": {
+            "displayName": "ParticipantHandle",
+            "rid": "ri.Availability.participantHandle",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "answer": {
+            "displayName": "Answer",
+            "rid": "ri.Availability.answer",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "answeredAt": {
+            "displayName": "AnsweredAt",
+            "rid": "ri.Availability.answeredAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.Availability.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.Availability",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-availabilities.Availability",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        },
+        {
+          "linkTypeRid": "ri.CandidateSlot.chosei-slot-availabilities.Availability",
+          "status": "ACTIVE",
+          "apiName": "slot",
+          "displayName": "Slot",
+          "objectTypeApiName": "CandidateSlot",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "slotId"
+        }
+      ]
+    },
+    "ChoseiDecision": {
+      "objectType": {
+        "apiName": "ChoseiDecision",
+        "displayName": "Chosei Decision",
+        "pluralDisplayName": "",
+        "primaryKey": "decisionId",
+        "titleProperty": "decisionId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "decisionId": {
+            "displayName": "DecisionId",
+            "rid": "ri.ChoseiDecision.decisionId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.ChoseiDecision.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "slotId": {
+            "displayName": "SlotId",
+            "rid": "ri.ChoseiDecision.slotId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "yoteiEventId": {
+            "displayName": "YoteiEventId",
+            "rid": "ri.ChoseiDecision.yoteiEventId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "decidedAt": {
+            "displayName": "DecidedAt",
+            "rid": "ri.ChoseiDecision.decidedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.ChoseiDecision.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ChoseiDecision",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-decisions.ChoseiDecision",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        },
+        {
+          "linkTypeRid": "ri.CalendarEvent.chosei-decision-yotei-event.ChoseiDecision",
+          "status": "ACTIVE",
+          "apiName": "yoteiEvent",
+          "displayName": "YoteiEvent",
+          "objectTypeApiName": "CalendarEvent",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "yoteiEventId"
+        }
+      ]
+    },
+    "ChoseiInvitation": {
+      "objectType": {
+        "apiName": "ChoseiInvitation",
+        "displayName": "Chosei Invitation",
+        "pluralDisplayName": "",
+        "primaryKey": "invitationId",
+        "titleProperty": "invitationId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "invitationId": {
+            "displayName": "InvitationId",
+            "rid": "ri.ChoseiInvitation.invitationId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.ChoseiInvitation.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "channel": {
+            "displayName": "Channel",
+            "rid": "ri.ChoseiInvitation.channel",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "destinationDigest": {
+            "displayName": "DestinationDigest",
+            "rid": "ri.ChoseiInvitation.destinationDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentScope": {
+            "displayName": "ConsentScope",
+            "rid": "ri.ChoseiInvitation.consentScope",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentRecordDigest": {
+            "displayName": "ConsentRecordDigest",
+            "rid": "ri.ChoseiInvitation.consentRecordDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "sentAt": {
+            "displayName": "SentAt",
+            "rid": "ri.ChoseiInvitation.sentAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.ChoseiInvitation.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "state": {
+            "displayName": "State",
+            "rid": "ri.ChoseiInvitation.state",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "revokedAt": {
+            "displayName": "RevokedAt",
+            "rid": "ri.ChoseiInvitation.revokedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ChoseiInvitation",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-invitations.ChoseiInvitation",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        }
+      ]
+    },
+    "ChoseiParticipant": {
+      "objectType": {
+        "apiName": "ChoseiParticipant",
+        "displayName": "Chosei Participant",
+        "pluralDisplayName": "",
+        "primaryKey": "participantId",
+        "titleProperty": "participantHandle",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "participantId": {
+            "displayName": "ParticipantId",
+            "rid": "ri.ChoseiParticipant.participantId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.ChoseiParticipant.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "participantHandle": {
+            "displayName": "ParticipantHandle",
+            "rid": "ri.ChoseiParticipant.participantHandle",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "personId": {
+            "displayName": "PersonId",
+            "rid": "ri.ChoseiParticipant.personId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "status": {
+            "displayName": "Status",
+            "rid": "ri.ChoseiParticipant.status",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "invitedAt": {
+            "displayName": "InvitedAt",
+            "rid": "ri.ChoseiParticipant.invitedAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.ChoseiParticipant.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ChoseiParticipant",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-participants.ChoseiParticipant",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        },
+        {
+          "linkTypeRid": "ri.Person.chosei-participant-person.ChoseiParticipant",
+          "status": "ACTIVE",
+          "apiName": "person",
+          "displayName": "Person",
+          "objectTypeApiName": "Person",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "personId"
+        }
+      ]
+    },
+    "ChoseiReminder": {
+      "objectType": {
+        "apiName": "ChoseiReminder",
+        "displayName": "Chosei Reminder",
+        "pluralDisplayName": "",
+        "primaryKey": "reminderId",
+        "titleProperty": "reminderId",
+        "icon": {
+          "type": "blueprint",
+          "color": "#2D72D2",
+          "name": "cube"
+        },
+        "status": "ACTIVE",
+        "properties": {
+          "reminderId": {
+            "displayName": "ReminderId",
+            "rid": "ri.ChoseiReminder.reminderId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "requestId": {
+            "displayName": "RequestId",
+            "rid": "ri.ChoseiReminder.requestId",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "channel": {
+            "displayName": "Channel",
+            "rid": "ri.ChoseiReminder.channel",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "recipientCount": {
+            "displayName": "RecipientCount",
+            "rid": "ri.ChoseiReminder.recipientCount",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "integer"
+            },
+            "typeClasses": []
+          },
+          "consentScope": {
+            "displayName": "ConsentScope",
+            "rid": "ri.ChoseiReminder.consentScope",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentRecordDigest": {
+            "displayName": "ConsentRecordDigest",
+            "rid": "ri.ChoseiReminder.consentRecordDigest",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          },
+          "consentExpiresAt": {
+            "displayName": "ConsentExpiresAt",
+            "rid": "ri.ChoseiReminder.consentExpiresAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "ownerConfirmed": {
+            "displayName": "OwnerConfirmed",
+            "rid": "ri.ChoseiReminder.ownerConfirmed",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "boolean"
+            },
+            "typeClasses": []
+          },
+          "sentAt": {
+            "displayName": "SentAt",
+            "rid": "ri.ChoseiReminder.sentAt",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "timestamp"
+            },
+            "typeClasses": []
+          },
+          "actorKind": {
+            "displayName": "ActorKind",
+            "rid": "ri.ChoseiReminder.actorKind",
+            "status": {
+              "type": "active"
+            },
+            "visibility": "NORMAL",
+            "dataType": {
+              "type": "string"
+            },
+            "typeClasses": []
+          }
+        },
+        "rid": "ri.ChoseiReminder",
+        "aliases": [],
+        "datasources": []
+      },
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "sharedPropertyTypeMapping": {},
+      "linkTypes": [
+        {
+          "linkTypeRid": "ri.ChoseiRequest.chosei-request-reminders.ChoseiReminder",
+          "status": "ACTIVE",
+          "apiName": "request",
+          "displayName": "Request",
+          "objectTypeApiName": "ChoseiRequest",
+          "cardinality": "ONE",
+          "foreignKeyPropertyApiName": "requestId"
+        }
+      ]
+    }
+  },
+  "queryTypes": {},
+  "actionTypes": {
+    "create-chosei-request": {
+      "rid": "ri.action.create-chosei-request",
+      "apiName": "create-chosei-request",
+      "displayName": "日程調整を作成する",
+      "description": "chosei.request.create: open a new request, optionally for a recurring meeting.",
+      "parameters": {
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "title": {
+          "displayName": "Title",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "organizerHandle": {
+          "displayName": "OrganizerHandle",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "durationMinutes": {
+          "displayName": "DurationMinutes",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "open",
+                    "value": "open"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "answerDeadlineAt": {
+          "displayName": "AnswerDeadlineAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "createdAt": {
+          "displayName": "CreatedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recurrence": {
+          "displayName": "Recurrence",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "none",
+                    "value": "none"
+                  },
+                  {
+                    "displayName": "weekly",
+                    "value": "weekly"
+                  },
+                  {
+                    "displayName": "biweekly",
+                    "value": "biweekly"
+                  },
+                  {
+                    "displayName": "monthly",
+                    "value": "monthly"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recurrenceCount": {
+          "displayName": "RecurrenceCount",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ChoseiRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "update-chosei-request": {
+      "rid": "ri.action.update-chosei-request",
+      "apiName": "update-chosei-request",
+      "displayName": "日程調整を編集する",
+      "description": "chosei.request.update: rename an open request or change the meeting length.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiRequest",
+            "objectApiName": "ChoseiRequest"
+          },
+          "typeClasses": []
+        },
+        "title": {
+          "displayName": "Title",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "durationMinutes": {
+          "displayName": "DurationMinutes",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "displayName": "UpdatedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "ChoseiRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "extend-answer-deadline": {
+      "rid": "ri.action.extend-answer-deadline",
+      "apiName": "extend-answer-deadline",
+      "displayName": "回答期限を延ばす",
+      "description": "chosei.request.deadline: move the answer deadline of an open request later.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiRequest",
+            "objectApiName": "ChoseiRequest"
+          },
+          "typeClasses": []
+        },
+        "answerDeadlineAt": {
+          "displayName": "AnswerDeadlineAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "updatedAt": {
+          "displayName": "UpdatedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "ChoseiRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "add-candidate-slot": {
+      "rid": "ri.action.add-candidate-slot",
+      "apiName": "add-candidate-slot",
+      "displayName": "候補日時を追加する",
+      "description": "chosei.slot.add: offer a candidate time while the request is open.",
+      "parameters": {
+        "slotId": {
+          "displayName": "SlotId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "startsAt": {
+          "displayName": "StartsAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "durationMinutes": {
+          "displayName": "DurationMinutes",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "active",
+                    "value": "active"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "CandidateSlot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "remove-candidate-slot": {
+      "rid": "ri.action.remove-candidate-slot",
+      "apiName": "remove-candidate-slot",
+      "displayName": "候補日時を取り下げる",
+      "description": "chosei.slot.remove: withdraw a candidate time; answers for it stop counting.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "CandidateSlot",
+            "objectApiName": "CandidateSlot"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "removed",
+                    "value": "removed"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "CandidateSlot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-candidate-slot": {
+      "rid": "ri.action.delete-candidate-slot",
+      "apiName": "delete-candidate-slot",
+      "displayName": "候補日時を削除する",
+      "description": "chosei.slot.delete: delete a removed slot that has no answers left.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "CandidateSlot",
+            "objectApiName": "CandidateSlot"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "CandidateSlot"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "answer-availability": {
+      "rid": "ri.action.answer-availability",
+      "apiName": "answer-availability",
+      "displayName": "都合を回答する",
+      "description": "chosei.availability.answer: a participant answers yes / maybe / no for a slot.",
+      "parameters": {
+        "availabilityId": {
+          "displayName": "AvailabilityId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "slotId": {
+          "displayName": "SlotId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "participantHandle": {
+          "displayName": "ParticipantHandle",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "answer": {
+          "displayName": "Answer",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "yes",
+                    "value": "yes"
+                  },
+                  {
+                    "displayName": "maybe",
+                    "value": "maybe"
+                  },
+                  {
+                    "displayName": "no",
+                    "value": "no"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "answeredAt": {
+          "displayName": "AnsweredAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "Availability"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "change-availability": {
+      "rid": "ri.action.change-availability",
+      "apiName": "change-availability",
+      "displayName": "回答を変更する",
+      "description": "chosei.availability.change: a participant changes an answer before the deadline.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Availability",
+            "objectApiName": "Availability"
+          },
+          "typeClasses": []
+        },
+        "answer": {
+          "displayName": "Answer",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "yes",
+                    "value": "yes"
+                  },
+                  {
+                    "displayName": "maybe",
+                    "value": "maybe"
+                  },
+                  {
+                    "displayName": "no",
+                    "value": "no"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "answeredAt": {
+          "displayName": "AnsweredAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "Availability"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "withdraw-availability": {
+      "rid": "ri.action.withdraw-availability",
+      "apiName": "withdraw-availability",
+      "displayName": "回答を取り消す",
+      "description": "chosei.availability.withdraw: a participant takes an answer back before the deadline.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "Availability",
+            "objectApiName": "Availability"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "Availability"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "decide-chosei-slot": {
+      "rid": "ri.action.decide-chosei-slot",
+      "apiName": "decide-chosei-slot",
+      "displayName": "日程を確定する",
+      "description": "chosei.decision.confirm: a person confirms one active slot; this creates the Yotei CalendarEvent.",
+      "parameters": {
+        "decisionId": {
+          "displayName": "DecisionId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "slotId": {
+          "displayName": "SlotId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "yoteiEventId": {
+          "displayName": "YoteiEventId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "decidedAt": {
+          "displayName": "DecidedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ChoseiDecision"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-chosei-decision": {
+      "rid": "ri.action.delete-chosei-decision",
+      "apiName": "delete-chosei-decision",
+      "displayName": "確定記録を削除する",
+      "description": "chosei.decision.delete: delete the decision of a request that was cancelled afterwards.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiDecision",
+            "objectApiName": "ChoseiDecision"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "ChoseiDecision"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "cancel-chosei-request": {
+      "rid": "ri.action.cancel-chosei-request",
+      "apiName": "cancel-chosei-request",
+      "displayName": "日程調整を取り消す",
+      "description": "chosei.request.cancel: a person cancels an open or decided request.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiRequest",
+            "objectApiName": "ChoseiRequest"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "cancelled",
+                    "value": "cancelled"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "ChoseiRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-chosei-request": {
+      "rid": "ri.action.delete-chosei-request",
+      "apiName": "delete-chosei-request",
+      "displayName": "日程調整を削除する",
+      "description": "chosei.request.delete: delete a cancelled request with nothing left attached.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiRequest",
+            "objectApiName": "ChoseiRequest"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "ChoseiRequest"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "send-chosei-invitation": {
+      "rid": "ri.action.send-chosei-invitation",
+      "apiName": "send-chosei-invitation",
+      "displayName": "参加者に案内する",
+      "description": "chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.",
+      "parameters": {
+        "invitationId": {
+          "displayName": "InvitationId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "channel": {
+          "displayName": "Channel",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "share-link",
+                    "value": "share-link"
+                  },
+                  {
+                    "displayName": "external-send",
+                    "value": "external-send"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "destinationDigest": {
+          "displayName": "DestinationDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentScope": {
+          "displayName": "ConsentScope",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "explicit-per-operation",
+                    "value": "explicit-per-operation"
+                  },
+                  {
+                    "displayName": "owner-only",
+                    "value": "owner-only"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "consentRecordDigest": {
+          "displayName": "ConsentRecordDigest",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "sentAt": {
+          "displayName": "SentAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ChoseiInvitation"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "revoke-chosei-invitation": {
+      "rid": "ri.action.revoke-chosei-invitation",
+      "apiName": "revoke-chosei-invitation",
+      "displayName": "案内を取り消す",
+      "description": "chosei.invitation.revoke: revoke a share link (a delivered send cannot be recalled).",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiInvitation",
+            "objectApiName": "ChoseiInvitation"
+          },
+          "typeClasses": []
+        },
+        "state": {
+          "displayName": "State",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "revoked",
+                    "value": "revoked"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "revokedAt": {
+          "displayName": "RevokedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "ChoseiInvitation"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-chosei-invitation": {
+      "rid": "ri.action.delete-chosei-invitation",
+      "apiName": "delete-chosei-invitation",
+      "displayName": "案内記録を削除する",
+      "description": "chosei.invitation.delete: delete the record of a revoked link, or of a send to a cancelled request.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiInvitation",
+            "objectApiName": "ChoseiInvitation"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "ChoseiInvitation"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "add-chosei-participant": {
+      "rid": "ri.action.add-chosei-participant",
+      "apiName": "add-chosei-participant",
+      "displayName": "参加者を追加する",
+      "description": "chosei.participant.add: expect a renrakusaki Person to answer an open request.",
+      "parameters": {
+        "participantId": {
+          "displayName": "ParticipantId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "participantHandle": {
+          "displayName": "ParticipantHandle",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "personId": {
+          "displayName": "PersonId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "invitedAt": {
+          "displayName": "InvitedAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ChoseiParticipant"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "remove-chosei-participant": {
+      "rid": "ri.action.remove-chosei-participant",
+      "apiName": "remove-chosei-participant",
+      "displayName": "参加者を外す",
+      "description": "chosei.participant.remove: stop expecting an answer from a participant.",
+      "parameters": {
+        "objectToModifyParameter": {
+          "displayName": "Modify object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiParticipant",
+            "objectApiName": "ChoseiParticipant"
+          },
+          "typeClasses": []
+        },
+        "status": {
+          "displayName": "Status",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "removed",
+                    "value": "removed"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "modifyObject",
+          "objectTypeApiName": "ChoseiParticipant"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-chosei-participant": {
+      "rid": "ri.action.delete-chosei-participant",
+      "apiName": "delete-chosei-participant",
+      "displayName": "参加者記録を削除する",
+      "description": "chosei.participant.delete: delete a removed participant who left no answers.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiParticipant",
+            "objectApiName": "ChoseiParticipant"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "ChoseiParticipant"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "send-answer-reminder": {
+      "rid": "ri.action.send-answer-reminder",
+      "apiName": "send-answer-reminder",
+      "displayName": "未回答者に催促する",
+      "description": "chosei.reminder.send: remind the participants who have not answered every active slot, before the deadline. Consent-gated (osdk/consent.mts).",
+      "parameters": {
+        "reminderId": {
+          "displayName": "ReminderId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "requestId": {
+          "displayName": "RequestId",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "channel": {
+          "displayName": "Channel",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "in-app",
+                    "value": "in-app"
+                  },
+                  {
+                    "displayName": "external-send",
+                    "value": "external-send"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        },
+        "recipientCount": {
+          "displayName": "RecipientCount",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "integer"
+          },
+          "typeClasses": []
+        },
+        "consentRecordDigest": {
+          "displayName": "ConsentRecordDigest",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": []
+        },
+        "consentExpiresAt": {
+          "displayName": "ConsentExpiresAt",
+          "description": "",
+          "required": false,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "ownerConfirmed": {
+          "displayName": "OwnerConfirmed",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "boolean"
+          },
+          "typeClasses": []
+        },
+        "sentAt": {
+          "displayName": "SentAt",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "timestamp"
+          },
+          "typeClasses": []
+        },
+        "actorKind": {
+          "displayName": "ActorKind",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "string"
+          },
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "type": "oneOf",
+                "options": [
+                  {
+                    "displayName": "human",
+                    "value": "human"
+                  },
+                  {
+                    "displayName": "agent",
+                    "value": "agent"
+                  }
+                ],
+                "otherValuesAllowed": false
+              }
+            }
+          }
+        }
+      },
+      "operations": [
+        {
+          "type": "createObject",
+          "objectTypeApiName": "ChoseiReminder"
+        }
+      ],
+      "status": "ACTIVE"
+    },
+    "delete-answer-reminder": {
+      "rid": "ri.action.delete-answer-reminder",
+      "apiName": "delete-answer-reminder",
+      "displayName": "催促記録を削除する",
+      "description": "chosei.reminder.delete: delete a reminder record.",
+      "parameters": {
+        "objectToDeleteParameter": {
+          "displayName": "Delete object",
+          "description": "",
+          "required": true,
+          "dataType": {
+            "type": "object",
+            "objectTypeApiName": "ChoseiReminder",
+            "objectApiName": "ChoseiReminder"
+          },
+          "typeClasses": []
+        }
+      },
+      "operations": [
+        {
+          "type": "deleteObject",
+          "objectTypeApiName": "ChoseiReminder"
+        }
+      ],
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "ontology": {
+    "apiName": "ontology",
+    "rid": "ri.00000",
+    "displayName": "ontology",
+    "description": ""
+  },
+  "valueTypes": {}
+}
