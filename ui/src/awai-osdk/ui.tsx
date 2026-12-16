@@ -58,7 +58,12 @@ export function Dialog(props: { title: string; onClose: () => void; children: Re
     const prev = document.activeElement as HTMLElement | null;
     const first = ref.current?.querySelector<HTMLElement>("input,select,textarea,button:not([data-dialog-close])");
     (first ?? ref.current)?.focus();
-    return () => prev?.focus?.();
+    // Give focus back to the opener only when closing left it nowhere; never take it from a
+    // field or dialog the person has already moved to.
+    return () => {
+      const now = document.activeElement;
+      if (!now || now === document.body) prev?.focus?.();
+    };
   }, []);
   return (
     <div className="kit-scrim" onKeyDown={(e) => e.key === "Escape" && props.onClose()}>

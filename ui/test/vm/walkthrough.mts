@@ -51,7 +51,11 @@ function dump(): Node[] {
   const xml = ssh(`adb -s ${SERIAL} exec-out uiautomator dump /dev/tty`).toString();
   const nodes: Node[] = [];
   for (const m of xml.matchAll(/<node [^>]*?text="([^"]*)"[^>]*?content-desc="([^"]*)"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/g)) {
-    const un = (s: string) => s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#10;/g, "\n");
+    const un = (s: string) =>
+      s
+        .replace(/&#x([0-9a-f]+);/gi, (_, h: string) => String.fromCodePoint(parseInt(h, 16)))
+        .replace(/&#(\d+);/g, (_, d: string) => String.fromCodePoint(Number(d)))
+        .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#10;/g, "\n");
     nodes.push({ text: un(m[1]!), desc: un(m[2]!), bounds: [Number(m[3]), Number(m[4]), Number(m[5]), Number(m[6])] });
   }
   return nodes;
@@ -79,7 +83,19 @@ async function find(label: string | RegExp, timeoutMs = 15000, pick: "first" | "
     const all = dump().filter((n) => matches(n, label));
     const hit = all.filter((n) => n.bounds[2] > n.bounds[0] && n.bounds[3] > n.bounds[1]);
     // "last": the bottom-most match (the bottom navigation rather than a weekday heading).
-    if (hit.length) return pick === "last" ? hit.sort((a, b) => a.bounds[1] - b.bounds[1]).at(-1)! : hit[0]!;
+    if (hit.length) {
+      const n = pick === "last" ? hit.sort((a, b) => a.bounds[1] - b.bounds[1]).at(-1)! : hit[0]!;
+      // Partly under a sticky app bar or the navigation bar: bring it to the middle first.
+      const cy = (n.bounds[1] + n.bounds[3]) / 2;
+      const h = size()[1];
+      if ((cy < h * 0.16 || cy > h * 0.9) && scrolls < 12 && pick !== "last") {
+        scrolls++;
+        swipe(cy < h * 0.16 ? "down" : "up");
+        await sleep(600);
+        continue;
+      }
+      return n;
+    }
     // In the page but scrolled out of view (WebView reports it with no height): scroll toward it.
     if (all.length && scrolls < 12) {
       scrolls++;
@@ -102,7 +118,7 @@ async function shot(name: string) {
 let foregroundUser = "";
 async function front(pkg: string) {
   for (let i = 0; i < 5; i++) {
-    const top = sh("dumpsys activity activities | grep -m1 topResumedActivity");
+    const top = sh("dumpsys activity activities | grep -m1 topResumedActivity || true");
     if (top.includes(` u${foregroundUser} ${pkg}/`)) return;
     sh(`am start --user ${foregroundUser} -n ${pkg}/.MainActivity`);
     await sleep(1500);
@@ -121,13 +137,25 @@ async function run(s: Step) {
     sh(`input text ${q(s.text.replace(/ /g, "%s"))}`);
   } else if ("key" in s) sh(`input keyevent ${s.key}`);
   else if ("swipe" in s) swipe(s.swipe);
-  else if ("intent" in s) sh(`am start --user CURRENT -a network.awai.intent.action.OPEN_OBJECT -p ${APP.packageId} --es objectType ${s.intent.objectType} --es primaryKey ${s.intent.primaryKey}${s.intent.draft ? ` --es draft ${q(q(JSON.stringify(s.intent.draft)))}` : ""}`);
+  else if ("intent" in s) sh(`am start --user ${foregroundUser} -a network.awai.intent.action.OPEN_OBJECT -p ${APP.packageId} --es objectType ${s.intent.objectType} --es primaryKey ${s.intent.primaryKey}${s.intent.draft ? ` --es draft ${q(q(JSON.stringify(s.intent.draft)))}` : ""}`);
   else if ("wait" in s) await sleep(s.wait);
   if (s.shot) {
     await sleep(900);
     await front(pkg);
     await shot(s.shot);
   }
+}
+
+/** Copy an APK to gad once per content hash (the link is slow); returns the path on gad. */
+function upload(file: string): string {
+  const bytes = readFileSync(file);
+  const path = `/tmp/awai-walk-cache/${createHash("sha256").update(bytes).digest("hex")}.apk`;
+  try {
+    ssh(`test -s ${path}`);
+  } catch {
+    ssh(`mkdir -p /tmp/awai-walk-cache && cat > ${path}.part && mv ${path}.part ${path}`, bytes);
+  }
+  return path;
 }
 
 let previousUser: string | undefined;
@@ -138,6 +166,9 @@ try {
   const product = sh("getprop ro.product.name");
   record.vm = { host: HOST, serial: SERIAL, sdk, product };
   note("Awai OS VM reachable", sdk === "37" && product.startsWith("aosp_cf_"), record.vm);
+  // Upload before taking the shared display, so it is held only for the walk itself.
+  const apkOnGad = upload(apk);
+  const extrasOnGad = extraApks.map((e) => [e, upload(resolve(e))] as const);
   // The display is shared with other workers: take it only while the Owner user (0) is in front,
   // never from a throwaway user someone else made; otherwise wait for them, then fail closed.
   const waitUntil = Date.now() + Number(process.env.AWAI_VM_WAIT_MS ?? 30 * 60_000);
@@ -166,14 +197,12 @@ try {
   note("throwaway user in front", sh("am get-current-user") === user);
   foregroundUser = user!;
   await sleep(6000);
-  ssh(`cat > /tmp/awai-walk-${APP.wamei}.apk`, readFileSync(apk));
-  adb(`push /tmp/awai-walk-${APP.wamei}.apk /data/local/tmp/awai-walk.apk`);
+  adb(`push ${apkOnGad} /data/local/tmp/awai-walk.apk`);
   const inst = sh(`pm install -r -t --user ${user} /data/local/tmp/awai-walk.apk`);
   const signer = sh(`pm dump ${APP.packageId} | grep -m1 -i 'signatures'`) || "";
   note("debug APK installed in the throwaway user", inst.includes("Success"), { file: basename(apk), signer: signer.trim().slice(0, 80) });
-  for (const extra of extraApks) {
-    ssh(`cat > /tmp/awai-walk-extra.apk`, readFileSync(resolve(extra)));
-    adb(`push /tmp/awai-walk-extra.apk /data/local/tmp/awai-walk-extra.apk`);
+  for (const [extra, onGad] of extrasOnGad) {
+    adb(`push ${onGad} /data/local/tmp/awai-walk-extra.apk`);
     note(`other Awai app installed for cross-app jumps: ${basename(extra)}`, sh(`pm install -r -t --user ${user} /data/local/tmp/awai-walk-extra.apk`).includes("Success"));
     sh("rm -f /data/local/tmp/awai-walk-extra.apk");
   }
@@ -203,10 +232,23 @@ try {
       sh(`am switch-user ${previousUser}`);
       for (let i = 0; i < 30 && sh("am get-current-user") !== previousUser; i++) await sleep(1000);
       restored.foreground = sh("am get-current-user");
-      restored.removeUser = sh(`pm remove-user ${user}`);
+      // Remove only the user this walk made; retry after stopping it (removal can race the switch).
+      for (let i = 0; i < 5; i++) {
+        try {
+          restored.removeUser = sh(`pm remove-user ${user}`);
+          break;
+        } catch (err) {
+          restored.removeUser = String(err).slice(0, 200);
+          try {
+            sh(`am stop-user -w -f ${user}`);
+          } catch {
+            /* already stopped */
+          }
+          await sleep(3000);
+        }
+      }
       restored.usersAfter = sh("pm list users").split("\n").map((l) => l.trim()).filter((l) => l.startsWith("UserInfo"));
       sh("rm -f /data/local/tmp/awai-walk.apk");
-      ssh(`rm -f /tmp/awai-walk-${APP.wamei}.apk`);
     }
   } catch (err) {
     restored.error = String(err).slice(0, 300);
