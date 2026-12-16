@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChoseiRequest } from './ChoseiRequest.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,19 +17,22 @@ import type {
 export namespace ChoseiInvitation {
   export type PropertyKeys =
     | 'actorKind'
-    | 'channel'
-    | 'consentRecordDigest'
-    | 'consentScope'
-    | 'destinationDigest'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
     | 'invitationId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestId'
     | 'revokedAt'
     | 'sentAt'
-    | 'state';
+    | 'shareToken'
+    | 'updatedAt'
+    | 'validationDigest';
 
-  export interface Links {
-    readonly request: $SingleLinkAccessor<ChoseiRequest>;
-  }
+  export type Links = {};
 
   export interface Props {
     /**
@@ -42,33 +44,51 @@ export namespace ChoseiInvitation {
     /**
      *   property status: active
      *
-     *   display name: 'Channel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly channel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentRecordDigest'
+     *   display name: 'CreatedAt'
      */
-    readonly consentRecordDigest: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentScope'
+     *   display name: 'EgressPermitted'
      */
-    readonly consentScope: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DestinationDigest'
+     *   display name: 'ExecutionMode'
      */
-    readonly destinationDigest: $PropType['string'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'InvitationId'
      */
     readonly invitationId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +110,21 @@ export namespace ChoseiInvitation {
     /**
      *   property status: active
      *
-     *   display name: 'State'
+     *   display name: 'ShareToken'
      */
-    readonly state: $PropType['string'] | undefined;
+    readonly shareToken: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -123,7 +155,7 @@ export interface ChoseiInvitation extends $ObjectTypeDefinition {
     strictProps: ChoseiInvitation.StrictProps;
     requiredProps: 'invitationId';
     apiName: 'ChoseiInvitation';
-    description: undefined;
+    description: 'A consent-gated share link that invites a person to participate in a scheduling request.';
     displayName: 'Chosei Invitation';
     icon: {
       type: 'blueprint';
@@ -131,11 +163,13 @@ export interface ChoseiInvitation extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
-    links: {
-      request: $ObjectMetadata.Link<ChoseiRequest, false>;
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
     };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    links: {};
     pluralDisplayName: '';
     primaryKeyApiName: 'invitationId';
     primaryKeyType: 'string';
@@ -149,33 +183,51 @@ export interface ChoseiInvitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Channel'
+       *   display name: 'CanonicalTargetId'
        */
-      channel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentRecordDigest'
+       *   display name: 'CreatedAt'
        */
-      consentRecordDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentScope'
+       *   display name: 'EgressPermitted'
        */
-      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DestinationDigest'
+       *   display name: 'ExecutionMode'
        */
-      destinationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'InvitationId'
        */
       invitationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,9 +249,21 @@ export interface ChoseiInvitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'State'
+       *   display name: 'ShareToken'
        */
-      state: $PropertyDef<'string', 'nullable', 'single'>;
+      shareToken: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiInvitation';
     status: 'ACTIVE';

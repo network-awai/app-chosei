@@ -14,7 +14,7 @@ export namespace answerAvailability {
     actorKind: {
       displayName: 'ActorKind';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     answer: {
@@ -26,7 +26,7 @@ export namespace answerAvailability {
     answeredAt: {
       displayName: 'AnsweredAt';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
     availabilityId: {
@@ -35,16 +35,52 @@ export namespace answerAvailability {
       nullable: false;
       type: 'string';
     };
-    participantHandle: {
-      displayName: 'ParticipantHandle';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    requestId: {
-      displayName: 'RequestId';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    participantId: {
+      displayName: 'ParticipantId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     slotId: {
@@ -53,31 +89,59 @@ export namespace answerAvailability {
       nullable: false;
       type: 'string';
     };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * chosei.availability.answer: a participant answers yes / maybe / no for a slot.
+   * Records a participant's yes, maybe, or no answer for a specific candidate slot.
    */
   export interface Params {
-    readonly actorKind: ActionParam.PrimitiveType<'string'>;
+    readonly actorKind?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly answer: ActionParam.PrimitiveType<'string'>;
 
-    readonly answeredAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly answeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly availabilityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly participantHandle: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly participantId: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly slotId: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * chosei.availability.answer: a participant answers yes / maybe / no for a slot.
+     * Records a participant's yes, maybe, or no answer for a specific candidate slot.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: answerAvailability.Params,
@@ -92,20 +156,33 @@ export namespace answerAvailability {
 }
 
 /**
- * chosei.availability.answer: a participant answers yes / maybe / no for a slot.
- * @param {ActionParam.PrimitiveType<"string">} actorKind
+ * Records a participant's yes, maybe, or no answer for a specific candidate slot.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [actorKind]
  * @param {ActionParam.PrimitiveType<"string">} answer
- * @param {ActionParam.PrimitiveType<"timestamp">} answeredAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [answeredAt]
  * @param {ActionParam.PrimitiveType<"string">} availabilityId
- * @param {ActionParam.PrimitiveType<"string">} participantHandle
- * @param {ActionParam.PrimitiveType<"string">} requestId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} participantId
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} slotId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface answerAvailability extends ActionDefinition<answerAvailability.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'answerAvailability';
-    description: 'chosei.availability.answer: a participant answers yes / maybe / no for a slot.';
-    displayName: '都合を回答する';
+    description: "Records a participant's yes, maybe, or no answer for a specific candidate slot.";
+    displayName: 'Answer Availability';
     modifiedEntities: {
       Availability: {
         created: true;

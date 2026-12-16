@@ -1,0 +1,98 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-app-chosei-v1",
+  "ontologyApiName": "networkAwaiAppChosei",
+  "ontologySha256": "8932d0cb0f3eb1ea847a9ebc802bc703a236c39274fe85977430c81c0d7e9c42",
+  "ontologyMetadataSha256": "e4440f0026443966693187aa2af3a9d6823bd35ee88088b909c1612e5990e1d8",
+  "sdkTreeSha256": "28fe38f2cc87e15e45cbc93d0dde3f6e36835f8caea0fab4625043df8afa508f",
+  "fileCount": 22,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "c8a2ca5695fa974ee5583f4d803761a6924450deffd4b5f2781bcfe8b9e5c0f6"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "d5c3561e2edadcd256d019075ae73e9146e726541e21e3550111e6238a457b70"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "21edab4aeadbafa32ede6a4a8e32116d5133644729ae37a456418d73f80e898d"
+    },
+    {
+      "path": "sdk/ontology/actions/addCandidateSlot.ts",
+      "sha256": "c2a0af12c82a20eeeb35778c5cac12830230edd2bef7b22083e3ce96ad45236b"
+    },
+    {
+      "path": "sdk/ontology/actions/answerAvailability.ts",
+      "sha256": "0a00c816d88add6dc234e3405414e472dcb7b5c6ab21ed0cc16e6e549a028aca"
+    },
+    {
+      "path": "sdk/ontology/actions/cancelChoseiRequest.ts",
+      "sha256": "97b84318a365bc7b47ed0a332681641c8264840e17caaada98f5fe1db0913e87"
+    },
+    {
+      "path": "sdk/ontology/actions/createChoseiRequest.ts",
+      "sha256": "b6de1d4d19ec2d032785e4335e3a336a33f9f80e7f05eeb666be155dcd9729e4"
+    },
+    {
+      "path": "sdk/ontology/actions/decideChoseiSlot.ts",
+      "sha256": "9c590d5b747dfb717f30ef2a298eb7088bf0ef83062691fda7f3caf94d6763d7"
+    },
+    {
+      "path": "sdk/ontology/actions/sendChoseiInvitation.ts",
+      "sha256": "16cc8d3c129646357be20991bb6a90d198185c780662d90da3afb2cd3ce5af31"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "aabb248fd73399960a2594730940160b081f858c1d264cbf0f720e6ebe509466"
+    },
+    {
+      "path": "sdk/ontology/objects/Availability.ts",
+      "sha256": "980e58f9666c86f096c1b6ab55d9071ccc9816558b2225bfdad346e6eff310ea"
+    },
+    {
+      "path": "sdk/ontology/objects/CandidateSlot.ts",
+      "sha256": "250148cc37b1599cdfdcbb363d66ae0f906a24cf54565953051b50d239204c6d"
+    },
+    {
+      "path": "sdk/ontology/objects/ChoseiDecision.ts",
+      "sha256": "8c27c1540b7b1824c06183423b1722aded8261f72668a29d75d84330a912b3bf"
+    },
+    {
+      "path": "sdk/ontology/objects/ChoseiInvitation.ts",
+      "sha256": "f1badc953490bc7f18dc1fa30de376a370c08772faf5da9ae5d501f22f9c1937"
+    },
+    {
+      "path": "sdk/ontology/objects/ChoseiParticipant.ts",
+      "sha256": "ad51ba3c900207d58ac9cfcc4a4158031281240cc863ed1779378cdd48cc213f"
+    },
+    {
+      "path": "sdk/ontology/objects/ChoseiRequest.ts",
+      "sha256": "450d198f572bf753517e6e27c29cd43c25889123106a22882ae1cb512d1ed587"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "197182ed8ca5ad2c61686af52d1bb88db155d7885b5c208286d58c38d6cbb993"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "8067713ad90514df2cb2a0b2ab2b89738cea73066a41c95fb66c7ab09e255fdb"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

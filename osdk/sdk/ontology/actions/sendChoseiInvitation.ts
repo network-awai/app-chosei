@@ -14,29 +14,35 @@ export namespace sendChoseiInvitation {
     actorKind: {
       displayName: 'ActorKind';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    channel: {
-      displayName: 'Channel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    consentRecordDigest: {
-      displayName: 'ConsentRecordDigest';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    consentScope: {
-      displayName: 'ConsentScope';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    destinationDigest: {
-      displayName: 'DestinationDigest';
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,11 +53,29 @@ export namespace sendChoseiInvitation {
       nullable: false;
       type: 'string';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     requestId: {
       displayName: 'RequestId';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    revokedAt: {
+      displayName: 'RevokedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
     };
     sentAt: {
       displayName: 'SentAt';
@@ -59,33 +83,65 @@ export namespace sendChoseiInvitation {
       nullable: false;
       type: 'timestamp';
     };
+    shareToken: {
+      displayName: 'ShareToken';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.
+   * Sends a consent-gated invitation link to a person for a scheduling request.
    */
   export interface Params {
-    readonly actorKind: ActionParam.PrimitiveType<'string'>;
+    readonly actorKind?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly channel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consentRecordDigest: ActionParam.PrimitiveType<'string'>;
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly consentScope: ActionParam.PrimitiveType<'string'>;
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly destinationDigest: ActionParam.PrimitiveType<'string'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly invitationId: ActionParam.PrimitiveType<'string'>;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly requestId: ActionParam.PrimitiveType<'string'>;
 
+    readonly revokedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly sentAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly shareToken: ActionParam.PrimitiveType<'string'>;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.
+     * Sends a consent-gated invitation link to a person for a scheduling request.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: sendChoseiInvitation.Params,
@@ -100,21 +156,33 @@ export namespace sendChoseiInvitation {
 }
 
 /**
- * chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.
- * @param {ActionParam.PrimitiveType<"string">} actorKind
- * @param {ActionParam.PrimitiveType<"string">} channel
- * @param {ActionParam.PrimitiveType<"string">} consentRecordDigest
- * @param {ActionParam.PrimitiveType<"string">} consentScope
- * @param {ActionParam.PrimitiveType<"string">} destinationDigest
+ * Sends a consent-gated invitation link to a person for a scheduling request.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [actorKind]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"string">} invitationId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requestId
+ * @param {ActionParam.PrimitiveType<"timestamp">} [revokedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} sentAt
+ * @param {ActionParam.PrimitiveType<"string">} shareToken
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface sendChoseiInvitation extends ActionDefinition<sendChoseiInvitation.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'sendChoseiInvitation';
-    description: 'chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.';
-    displayName: '参加者に案内する';
+    description: 'Sends a consent-gated invitation link to a person for a scheduling request.';
+    displayName: 'Send Chosei Invitation';
     modifiedEntities: {
       ChoseiInvitation: {
         created: true;

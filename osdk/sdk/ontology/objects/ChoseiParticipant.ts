@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChoseiRequest } from './ChoseiRequest.js';
-import type { Person } from './Person.js';
+import type { Availability } from './Availability.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,11 +18,25 @@ import type {
 
 export namespace ChoseiParticipant {
   export type PropertyKeys =
-    'actorKind' | 'invitedAt' | 'participantHandle' | 'participantId' | 'personId' | 'requestId' | 'status';
+    | 'actorKind'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'handle'
+    | 'invitedAt'
+    | 'ontologyVerificationState'
+    | 'participantId'
+    | 'personId'
+    | 'repositoryAnchorId'
+    | 'requestId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly person: $SingleLinkAccessor<Person>;
-    readonly request: $SingleLinkAccessor<ChoseiRequest>;
+    readonly availabilityRecords: Availability.ObjectSet;
+    readonly parentRequest: $SingleLinkAccessor<ChoseiRequest>;
   }
 
   export interface Props {
@@ -35,15 +49,51 @@ export namespace ChoseiParticipant {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Handle'
+     */
+    readonly handle: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'InvitedAt'
      */
     readonly invitedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantHandle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly participantHandle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,15 +109,27 @@ export namespace ChoseiParticipant {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RequestId'
      */
     readonly requestId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'UpdatedAt'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -98,7 +160,7 @@ export interface ChoseiParticipant extends $ObjectTypeDefinition {
     strictProps: ChoseiParticipant.StrictProps;
     requiredProps: 'participantId';
     apiName: 'ChoseiParticipant';
-    description: undefined;
+    description: 'A person expected to answer availability for a scheduling request, linked to a renrakusaki Person by personId behind an opaque handle.';
     displayName: 'Chosei Participant';
     icon: {
       type: 'blueprint';
@@ -106,11 +168,15 @@ export interface ChoseiParticipant extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      person: $ObjectMetadata.Link<Person, false>;
-      request: $ObjectMetadata.Link<ChoseiRequest, false>;
+      availabilityRecords: $ObjectMetadata.Link<Availability, true>;
+      parentRequest: $ObjectMetadata.Link<ChoseiRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'participantId';
@@ -125,15 +191,51 @@ export interface ChoseiParticipant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Handle'
+       */
+      handle: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'InvitedAt'
        */
       invitedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantHandle'
+       *   display name: 'OntologyVerificationState'
        */
-      participantHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -149,19 +251,31 @@ export interface ChoseiParticipant extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RequestId'
        */
       requestId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'UpdatedAt'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiParticipant';
     status: 'ACTIVE';
-    titleProperty: 'participantHandle';
+    titleProperty: 'participantId';
     type: 'object';
     visibility: undefined;
   };
