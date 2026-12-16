@@ -1,0 +1,24 @@
+; Markdown Documentation OaC Manifest for network-awai/app-chosei
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.choseischeduling.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/app-chosei")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 2)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 3188)
+    (:md/sha256 "f6c323f4e5afeb3f6ebf344b55c2108253d1b1cc011bfe6fa4033da12c16247c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "ui/README.md")
+    (:md/role :readme)
+    (:md/bytes 2782)
+    (:md/sha256 "11b864582a4d54ce1ad74eb0c85f1fe20ae2065ae38654c89bc3ea0a7407278e"))
+
+)

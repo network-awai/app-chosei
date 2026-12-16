@@ -14,14 +14,56 @@ export namespace addCandidateSlot {
     actorKind: {
       displayName: 'ActorKind';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    createdAt: {
+      displayName: 'CreatedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     durationMinutes: {
       displayName: 'DurationMinutes';
       multiplicity: false;
       nullable: false;
       type: 'integer';
+    };
+    egressPermitted: {
+      displayName: 'EgressPermitted';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    executionMode: {
+      displayName: 'ExecutionMode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    governanceStatus: {
+      displayName: 'GovernanceStatus';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     requestId: {
       displayName: 'RequestId';
@@ -44,18 +86,44 @@ export namespace addCandidateSlot {
     status: {
       displayName: 'Status';
       multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    updatedAt: {
+      displayName: 'UpdatedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    validationDigest: {
+      displayName: 'ValidationDigest';
+      multiplicity: false;
       nullable: false;
       type: 'string';
     };
   };
 
   /**
-   * chosei.slot.add: offer a candidate time while the request is open.
+   * Adds a new candidate time slot to an existing scheduling request.
    */
   export interface Params {
-    readonly actorKind: ActionParam.PrimitiveType<'string'>;
+    readonly actorKind?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationMinutes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+
+    readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestId: ActionParam.PrimitiveType<'string'>;
 
@@ -63,13 +131,17 @@ export namespace addCandidateSlot {
 
     readonly startsAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * chosei.slot.add: offer a candidate time while the request is open.
+     * Adds a new candidate time slot to an existing scheduling request.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: addCandidateSlot.Params,
@@ -84,19 +156,33 @@ export namespace addCandidateSlot {
 }
 
 /**
- * chosei.slot.add: offer a candidate time while the request is open.
- * @param {ActionParam.PrimitiveType<"string">} actorKind
+ * Adds a new candidate time slot to an existing scheduling request.
+ *
+ * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
+ * can change the behavior of the applied action. If prefills are configured, null prevents them
+ * from being applied. If a parameter modifies an object's property, null will clear the data from
+ * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [actorKind]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"integer">} durationMinutes
+ * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} requestId
  * @param {ActionParam.PrimitiveType<"string">} slotId
  * @param {ActionParam.PrimitiveType<"timestamp">} startsAt
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [status]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
+ * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface addCandidateSlot extends ActionDefinition<addCandidateSlot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'addCandidateSlot';
-    description: 'chosei.slot.add: offer a candidate time while the request is open.';
-    displayName: '候補日時を追加する';
+    description: 'Adds a new candidate time slot to an existing scheduling request.';
+    displayName: 'Add Candidate Slot';
     modifiedEntities: {
       CandidateSlot: {
         created: true;

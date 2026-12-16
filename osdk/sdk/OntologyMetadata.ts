@@ -1,7 +1,7 @@
-export type $ExpectedClientVersion = '2.101.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/app-chosei-osdk/1' };
+export type $ExpectedClientVersion = '2.96.0';
+export const $osdkMetadata = { extraUserAgent: '@itonami/chosei-scheduling-osdk/1' };
 
-export const $ontologyRid = 'ri.00000';
+export const $ontologyRid = 'ri.ontology.main.ontology.network-awai-app-chosei-v1';
 /**
  * The RID of the Foundry branch this SDK was generated against, or
  * `undefined` if it was generated against the main branch.

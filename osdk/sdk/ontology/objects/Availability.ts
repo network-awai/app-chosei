@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChoseiRequest } from './ChoseiRequest.js';
+import type { ChoseiParticipant } from './ChoseiParticipant.js';
 import type { CandidateSlot } from './CandidateSlot.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,11 +18,25 @@ import type {
 
 export namespace Availability {
   export type PropertyKeys =
-    'actorKind' | 'answer' | 'answeredAt' | 'availabilityId' | 'participantHandle' | 'requestId' | 'slotId';
+    | 'actorKind'
+    | 'answer'
+    | 'answeredAt'
+    | 'availabilityId'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'participantId'
+    | 'repositoryAnchorId'
+    | 'slotId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly request: $SingleLinkAccessor<ChoseiRequest>;
-    readonly slot: $SingleLinkAccessor<CandidateSlot>;
+    readonly candidateSlot: $SingleLinkAccessor<CandidateSlot>;
+    readonly participant: $SingleLinkAccessor<ChoseiParticipant>;
   }
 
   export interface Props {
@@ -53,21 +67,69 @@ export namespace Availability {
     /**
      *   property status: active
      *
-     *   display name: 'ParticipantHandle'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly participantHandle: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'CreatedAt'
      */
-    readonly requestId: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ParticipantId'
+     */
+    readonly participantId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'SlotId'
      */
     readonly slotId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -98,19 +160,23 @@ export interface Availability extends $ObjectTypeDefinition {
     strictProps: Availability.StrictProps;
     requiredProps: 'availabilityId';
     apiName: 'Availability';
-    description: undefined;
-    displayName: 'Availability';
+    description: "One participant's yes, maybe, or no answer for one candidate slot.";
+    displayName: 'Availability Answer';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      request: $ObjectMetadata.Link<ChoseiRequest, false>;
-      slot: $ObjectMetadata.Link<CandidateSlot, false>;
+      candidateSlot: $ObjectMetadata.Link<CandidateSlot, false>;
+      participant: $ObjectMetadata.Link<ChoseiParticipant, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'availabilityId';
@@ -143,21 +209,69 @@ export interface Availability extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ParticipantHandle'
+       *   display name: 'CanonicalTargetId'
        */
-      participantHandle: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'CreatedAt'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ParticipantId'
+       */
+      participantId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'SlotId'
        */
       slotId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Availability';
     status: 'ACTIVE';

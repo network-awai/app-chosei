@@ -1,0 +1,142 @@
+; Pure Kotoba S-form Companion Ontology for network-awai/app-chosei
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology network.awai.choseischeduling.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "network-awai/app-chosei")
+  (:iri-base "https://itonami.cloud/ns/chosei-scheduling#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :chosei-scheduling/ChoseiRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/requestId)
+    (:required [:chosei-scheduling/requestId :chosei-scheduling/title :chosei-scheduling/organizerHandle :chosei-scheduling/durationMinutes :chosei-scheduling/status :chosei-scheduling/answerDeadlineAt :chosei-scheduling/actorKind])
+    (:invariant "A request may transition from open to decided or cancelled, but never from decided or cancelled back to open.")
+    (:meaning "Governs the state transitions of a scheduling request"))
+
+  (class :chosei-scheduling/CandidateSlot
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/slotId)
+    (:required [:chosei-scheduling/slotId :chosei-scheduling/requestId :chosei-scheduling/startsAt :chosei-scheduling/durationMinutes :chosei-scheduling/status :chosei-scheduling/actorKind])
+    (:invariant "A slot may transition from active to removed but must never return to active once removed.")
+    (:meaning "Ensures candidate slots follow a valid lifecycle"))
+
+  (class :chosei-scheduling/Availability
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/availabilityId)
+    (:required [:chosei-scheduling/availabilityId :chosei-scheduling/participantId :chosei-scheduling/slotId :chosei-scheduling/answer :chosei-scheduling/answeredAt :chosei-scheduling/actorKind])
+    (:invariant "At most one Availability record may exist per (participantId, slotId) combination.")
+    (:meaning "Prevents duplicate answers from the same participant for the same slot"))
+
+  (class :chosei-scheduling/ChoseiParticipant
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/participantId)
+    (:required [:chosei-scheduling/participantId :chosei-scheduling/requestId :chosei-scheduling/personId :chosei-scheduling/handle :chosei-scheduling/invitedAt :chosei-scheduling/actorKind])
+    (:invariant "A ChoseiRequest may have at most one ChoseiDecision; once decided, no further slot decisions are permitted.")
+    (:meaning "Guarantees that a decision is recorded only once per request"))
+
+  (class :chosei-scheduling/ChoseiDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/decisionId)
+    (:required [:chosei-scheduling/decisionId :chosei-scheduling/requestId :chosei-scheduling/slotId :chosei-scheduling/calendarEventId :chosei-scheduling/decidedAt :chosei-scheduling/actorKind])
+    (:invariant "An invitation may be revoked at most once; a revoked invitation cannot be re-sent under the same invitationId.")
+    (:meaning "Tracks consent-gated invitation lifecycle"))
+
+  (class :chosei-scheduling/ChoseiInvitation
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :chosei-scheduling/invitationId)
+    (:required [:chosei-scheduling/invitationId :chosei-scheduling/requestId :chosei-scheduling/shareToken :chosei-scheduling/sentAt :chosei-scheduling/revokedAt :chosei-scheduling/actorKind])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A consent-gated share link that invites a person to participate in a scheduling request."))
+
+  (relation :chosei-scheduling/requestHasCandidateSlots
+    (:from :chosei-scheduling/ChoseiRequest)
+    (:to :chosei-scheduling/CandidateSlot)
+    (:foreign-key :chosei-scheduling/requestId))
+
+  (relation :chosei-scheduling/requestHasParticipants
+    (:from :chosei-scheduling/ChoseiRequest)
+    (:to :chosei-scheduling/ChoseiParticipant)
+    (:foreign-key :chosei-scheduling/requestId))
+
+  (relation :chosei-scheduling/participantHasAvailability
+    (:from :chosei-scheduling/ChoseiParticipant)
+    (:to :chosei-scheduling/Availability)
+    (:foreign-key :chosei-scheduling/participantId))
+
+  (relation :chosei-scheduling/slotHasAvailability
+    (:from :chosei-scheduling/CandidateSlot)
+    (:to :chosei-scheduling/Availability)
+    (:foreign-key :chosei-scheduling/slotId))
+
+  (relation :chosei-scheduling/requestHasDecision
+    (:from :chosei-scheduling/ChoseiRequest)
+    (:to :chosei-scheduling/ChoseiDecision)
+    (:foreign-key :chosei-scheduling/requestId))
+
+  (cross-relation :chosei-scheduling/choseiSchedulingToRepositoryAnchor
+    (:from :chosei-scheduling/ChoseiRequest)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :chosei-scheduling/repositoryAnchorId))
+
+  (cross-relation :chosei-scheduling/choseiSchedulingToCanonicalParent
+    (:from :chosei-scheduling/ChoseiRequest)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :chosei-scheduling/canonicalTargetId))
+
+  (action :chosei-scheduling/create-chosei-request
+    (:target :chosei-scheduling/ChoseiRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new scheduling request with title, organizer handle, duration, answer deadline, and optional recurrence settings."))
+
+  (action :chosei-scheduling/add-candidate-slot
+    (:target :chosei-scheduling/CandidateSlot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new candidate time slot to an existing scheduling request."))
+
+  (action :chosei-scheduling/answer-availability
+    (:target :chosei-scheduling/Availability)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a participant's yes, maybe, or no answer for a specific candidate slot."))
+
+  (action :chosei-scheduling/decide-chosei-slot
+    (:target :chosei-scheduling/ChoseiDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Confirms a candidate slot as the chosen time and triggers creation of a Yotei CalendarEvent."))
+
+  (action :chosei-scheduling/send-chosei-invitation
+    (:target :chosei-scheduling/ChoseiInvitation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sends a consent-gated invitation link to a person for a scheduling request."))
+
+  (action :chosei-scheduling/cancel-chosei-request
+    (:target :chosei-scheduling/ChoseiRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cancels an open scheduling request, preventing further availability answers."))
+
+)

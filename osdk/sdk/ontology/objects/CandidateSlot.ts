@@ -17,11 +17,26 @@ import type {
 } from '@osdk/client';
 
 export namespace CandidateSlot {
-  export type PropertyKeys = 'actorKind' | 'durationMinutes' | 'requestId' | 'slotId' | 'startsAt' | 'status';
+  export type PropertyKeys =
+    | 'actorKind'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'durationMinutes'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestId'
+    | 'slotId'
+    | 'startsAt'
+    | 'status'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly availabilities: Availability.ObjectSet;
-    readonly request: $SingleLinkAccessor<ChoseiRequest>;
+    readonly availabilityRecords: Availability.ObjectSet;
+    readonly parentRequest: $SingleLinkAccessor<ChoseiRequest>;
   }
 
   export interface Props {
@@ -34,9 +49,51 @@ export namespace CandidateSlot {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'DurationMinutes'
      */
     readonly durationMinutes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +118,18 @@ export namespace CandidateSlot {
      *   display name: 'Status'
      */
     readonly status: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -91,7 +160,7 @@ export interface CandidateSlot extends $ObjectTypeDefinition {
     strictProps: CandidateSlot.StrictProps;
     requiredProps: 'slotId';
     apiName: 'CandidateSlot';
-    description: undefined;
+    description: 'One candidate time offered within a scheduling request, with a start time, duration, and lifecycle status.';
     displayName: 'Candidate Slot';
     icon: {
       type: 'blueprint';
@@ -99,11 +168,15 @@ export interface CandidateSlot extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      availabilities: $ObjectMetadata.Link<Availability, true>;
-      request: $ObjectMetadata.Link<ChoseiRequest, false>;
+      availabilityRecords: $ObjectMetadata.Link<Availability, true>;
+      parentRequest: $ObjectMetadata.Link<ChoseiRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'slotId';
@@ -118,9 +191,51 @@ export interface CandidateSlot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'DurationMinutes'
        */
       durationMinutes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -145,6 +260,18 @@ export interface CandidateSlot extends $ObjectTypeDefinition {
        *   display name: 'Status'
        */
       status: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.CandidateSlot';
     status: 'ACTIVE';

@@ -2,11 +2,10 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { CandidateSlot } from './CandidateSlot.js';
-import type { Availability } from './Availability.js';
-import type { ChoseiDecision } from './ChoseiDecision.js';
-import type { ChoseiInvitation } from './ChoseiInvitation.js';
 import type { ChoseiParticipant } from './ChoseiParticipant.js';
-import type { ChoseiReminder } from './ChoseiReminder.js';
+import type { ChoseiDecision } from './ChoseiDecision.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -24,23 +23,27 @@ export namespace ChoseiRequest {
   export type PropertyKeys =
     | 'actorKind'
     | 'answerDeadlineAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationMinutes'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
     | 'organizerHandle'
-    | 'recurrence'
-    | 'recurrenceCount'
+    | 'repositoryAnchorId'
     | 'requestId'
     | 'status'
     | 'title'
-    | 'updatedAt';
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly availabilities: Availability.ObjectSet;
-    readonly decisions: ChoseiDecision.ObjectSet;
-    readonly invitations: ChoseiInvitation.ObjectSet;
+    readonly candidateSlots: CandidateSlot.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly decision: ChoseiDecision.ObjectSet;
     readonly participants: ChoseiParticipant.ObjectSet;
-    readonly reminders: ChoseiReminder.ObjectSet;
-    readonly slots: CandidateSlot.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -59,6 +62,12 @@ export namespace ChoseiRequest {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
@@ -71,21 +80,39 @@ export namespace ChoseiRequest {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OrganizerHandle'
      */
     readonly organizerHandle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Recurrence'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recurrence: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RecurrenceCount'
-     */
-    readonly recurrenceCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,6 +137,12 @@ export namespace ChoseiRequest {
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -140,7 +173,7 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
     strictProps: ChoseiRequest.StrictProps;
     requiredProps: 'requestId';
     apiName: 'ChoseiRequest';
-    description: undefined;
+    description: 'A request to find a time that suits several participants, including title, organizer handle, duration, answer deadline, and optional recurrence settings.';
     displayName: 'Chosei Request';
     icon: {
       type: 'blueprint';
@@ -148,15 +181,18 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      availabilities: $ObjectMetadata.Link<Availability, true>;
-      decisions: $ObjectMetadata.Link<ChoseiDecision, true>;
-      invitations: $ObjectMetadata.Link<ChoseiInvitation, true>;
+      candidateSlots: $ObjectMetadata.Link<CandidateSlot, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      decision: $ObjectMetadata.Link<ChoseiDecision, true>;
       participants: $ObjectMetadata.Link<ChoseiParticipant, true>;
-      reminders: $ObjectMetadata.Link<ChoseiReminder, true>;
-      slots: $ObjectMetadata.Link<CandidateSlot, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'requestId';
@@ -177,6 +213,12 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -189,21 +231,39 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OrganizerHandle'
        */
       organizerHandle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Recurrence'
+       *   display name: 'RepositoryAnchorId'
        */
-      recurrence: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RecurrenceCount'
-       */
-      recurrenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -228,10 +288,16 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiRequest';
     status: 'ACTIVE';
-    titleProperty: 'title';
+    titleProperty: 'requestId';
     type: 'object';
     visibility: undefined;
   };

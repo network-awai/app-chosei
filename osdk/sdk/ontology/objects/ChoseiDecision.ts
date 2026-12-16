@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChoseiRequest } from './ChoseiRequest.js';
-import type { CalendarEvent } from './CalendarEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,11 +16,25 @@ import type {
 } from '@osdk/client';
 
 export namespace ChoseiDecision {
-  export type PropertyKeys = 'actorKind' | 'decidedAt' | 'decisionId' | 'requestId' | 'slotId' | 'yoteiEventId';
+  export type PropertyKeys =
+    | 'actorKind'
+    | 'calendarEventId'
+    | 'canonicalTargetId'
+    | 'createdAt'
+    | 'decidedAt'
+    | 'decisionId'
+    | 'egressPermitted'
+    | 'executionMode'
+    | 'governanceStatus'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'requestId'
+    | 'slotId'
+    | 'updatedAt'
+    | 'validationDigest';
 
   export interface Links {
-    readonly request: $SingleLinkAccessor<ChoseiRequest>;
-    readonly yoteiEvent: $SingleLinkAccessor<CalendarEvent>;
+    readonly parentRequest: $SingleLinkAccessor<ChoseiRequest>;
   }
 
   export interface Props {
@@ -31,6 +44,24 @@ export namespace ChoseiDecision {
      *   display name: 'ActorKind'
      */
     readonly actorKind: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CalendarEventId'
+     */
+    readonly calendarEventId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -46,6 +77,36 @@ export namespace ChoseiDecision {
     /**
      *   property status: active
      *
+     *   display name: 'EgressPermitted'
+     */
+    readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExecutionMode'
+     */
+    readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GovernanceStatus'
+     */
+    readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RequestId'
      */
     readonly requestId: $PropType['string'] | undefined;
@@ -58,9 +119,15 @@ export namespace ChoseiDecision {
     /**
      *   property status: active
      *
-     *   display name: 'YoteiEventId'
+     *   display name: 'UpdatedAt'
      */
-    readonly yoteiEventId: $PropType['string'] | undefined;
+    readonly updatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ValidationDigest'
+     */
+    readonly validationDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -91,7 +158,7 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
     strictProps: ChoseiDecision.StrictProps;
     requiredProps: 'decisionId';
     apiName: 'ChoseiDecision';
-    description: undefined;
+    description: 'The confirmed slot and the id of the Yotei CalendarEvent it created, representing the final outcome of a scheduling request.';
     displayName: 'Chosei Decision';
     icon: {
       type: 'blueprint';
@@ -99,11 +166,14 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
       name: 'cube';
     };
     implements: [];
-    interfaceMap: {};
-    inverseInterfaceMap: {};
+    interfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
+    inverseInterfaceMap: {
+      'gov.DomainGovernedArtifact': {};
+    };
     links: {
-      request: $ObjectMetadata.Link<ChoseiRequest, false>;
-      yoteiEvent: $ObjectMetadata.Link<CalendarEvent, false>;
+      parentRequest: $ObjectMetadata.Link<ChoseiRequest, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'decisionId';
@@ -115,6 +185,24 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
        *   display name: 'ActorKind'
        */
       actorKind: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CalendarEventId'
+       */
+      calendarEventId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -130,6 +218,36 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EgressPermitted'
+       */
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExecutionMode'
+       */
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GovernanceStatus'
+       */
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RequestId'
        */
       requestId: $PropertyDef<'string', 'nullable', 'single'>;
@@ -142,9 +260,15 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'YoteiEventId'
+       *   display name: 'UpdatedAt'
        */
-      yoteiEventId: $PropertyDef<'string', 'nullable', 'single'>;
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ValidationDigest'
+       */
+      validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiDecision';
     status: 'ACTIVE';
