@@ -108,7 +108,9 @@ async function generateInto(directory: string) {
     `// Generated from the Maker action metadata.\nexport const actions = ${JSON.stringify(Object.fromEntries(actions), null, 2)} as const;\n`,
   );
 
-  return { ontologyPath, rawOntologyJson, sdkDir };
+  // The wire metadata the app's on-device engine serves to @osdk/client (ui/src/awai-osdk/engine.ts).
+  const metadataJson = JSON.stringify(metadata, null, 2) + "\n";
+  return { ontologyPath, rawOntologyJson, metadataJson, sdkDir };
 }
 
 async function listFiles(directory: string) {
@@ -160,6 +162,7 @@ try {
 
   if (writeMode) {
     await writeFile(targetOntologyJson, first.rawOntologyJson, "utf8");
+    await writeFile(join(osdkDir, "ontology-metadata.json"), first.metadataJson, "utf8");
     await rm(targetSdkDir, { recursive: true, force: true });
     await cp(first.sdkDir, targetSdkDir, { recursive: true });
     console.log(`Wrote ontology.json and ${firstFiles.length} SDK files to ${targetSdkDir}`);
@@ -167,6 +170,9 @@ try {
     const committedOntology = await readFile(targetOntologyJson, "utf8").catch(() => undefined);
     if (committedOntology !== first.rawOntologyJson) {
       throw new Error("Checked-in osdk/ontology.json differs from Maker output; run pnpm run generate");
+    }
+    if ((await readFile(join(osdkDir, "ontology-metadata.json"), "utf8").catch(() => undefined)) !== first.metadataJson) {
+      throw new Error("Checked-in osdk/ontology-metadata.json differs from generated output; run pnpm run generate");
     }
     const committedFiles = await listFiles(targetSdkDir).catch(() => []);
     if (
