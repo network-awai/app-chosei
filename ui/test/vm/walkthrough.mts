@@ -105,6 +105,8 @@ async function find(label: string | RegExp, timeoutMs = 15000, pick: "first" | "
     }
     if (Date.now() > until) throw new Error(`not on screen: ${String(label)}`);
     await sleep(700);
+    // Another agent's browser shell may have come to the front meanwhile.
+    if (currentPkg) await front(currentPkg);
   }
 }
 async function shot(name: string) {
@@ -116,6 +118,7 @@ async function shot(name: string) {
 // Another agent may launch a browser shell into whichever user is in front; before every step and
 // screenshot, bring the expected app back to the front and check it is the resumed activity.
 let foregroundUser = "";
+let currentPkg = "";
 async function front(pkg: string) {
   for (let i = 0; i < 5; i++) {
     const top = sh("dumpsys activity activities | grep -m1 topResumedActivity || true");
@@ -127,6 +130,7 @@ async function front(pkg: string) {
 }
 async function run(s: Step) {
   const pkg = s.front ?? APP.packageId;
+  currentPkg = pkg;
   if (!("intent" in s) && !("key" in s)) await front(pkg);
   if ("tap" in s) {
     const n = await find(s.tap, s.timeoutMs, s.pick);
