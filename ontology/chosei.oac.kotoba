@@ -12,14 +12,18 @@
 ;   KOTOBA-164 consent-scope rule (osdk/consent.mts). Owner-only sends need the human user's own
 ;   confirmation; explicit-per-operation sends need a recorded consent digest.
 ; - Confirming a decision creates a Yotei CalendarEvent through the Yotei action
-;   network-awai/app-yotei#save-calendar-event. Chosei never copies the event type.
+;   network-awai/app-yotei#save-calendar-event (and, for a recurring request, a Yotei
+;   RecurrenceRule through set-recurrence-rule). Chosei never copies the event type.
+; - Participants are renrakusaki Person objects referenced by person id, never copied.
+; - Reminders go only to participants who have not answered, before the answer deadline,
+;   and pass the same KOTOBA-164 consent rule as invitations.
 
 (ontology network-awai.app-chosei.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :accepted)
   (:as-of "2026-12-16")
-  (:issue "codex:awai-app-wamei-rename")
+  (:issue "codex:awai-apps-oac-100")
   (:authority "network-awai/app-chosei")
   (:iri-base "https://awai.network/ns/chosei#")
   (:imports ["lang/ontology-as-code.kotoba"])
@@ -30,7 +34,10 @@
      :cavl   "https://awai.network/ns/chosei/availability#"
      :cdec   "https://awai.network/ns/chosei/decision#"
      :cinv   "https://awai.network/ns/chosei/invitation#"
+     :cpar   "https://awai.network/ns/chosei/participant#"
+     :crem   "https://awai.network/ns/chosei/reminder#"
      :yotei  "https://awai.network/ns/yotei#"
+     :renrakusaki "https://awai.network/ns/renrakusaki#"
      :kotoba "https://kotoba-lang.org/ns/kotoba#"})
 
   (osdk
@@ -39,7 +46,7 @@
     (:sdk-package "@itonami/app-chosei-osdk/1"))
 
   ; ============================================================================
-  ; 1. Classes / ObjectTypes (5)
+  ; 1. Classes / ObjectTypes (7)
   ; ============================================================================
 
   (class :chosei/ChoseiRequest
@@ -67,6 +74,16 @@
     (:primary-key :cinv/invitation-id) (:title :cinv/invitation-id)
     (:meaning "A consent-gated share link or send to outside participants; records only a destination digest."))
 
+  (class :chosei/ChoseiParticipant
+    (:extends [:kotoba/Resource]) (:display-name "Chosei Participant") (:plural "Chosei Participants")
+    (:primary-key :cpar/participant-id) (:title :cpar/participant-handle)
+    (:meaning "Someone expected to answer a request: a renrakusaki Person behind an opaque handle."))
+
+  (class :chosei/ChoseiReminder
+    (:extends [:kotoba/Resource]) (:display-name "Chosei Reminder") (:plural "Chosei Reminders")
+    (:primary-key :crem/reminder-id) (:title :crem/reminder-id)
+    (:meaning "A consent-gated reminder to the participants who have not answered yet."))
+
   ; ============================================================================
   ; 2. Properties
   ; ============================================================================
@@ -79,6 +96,9 @@
   (property :creq/answer-deadline-at (:domain :chosei/ChoseiRequest) (:range :kotoba/Timestamp) (:meaning "Answers close at this time."))
   (property :creq/created-at (:domain :chosei/ChoseiRequest) (:range :kotoba/Timestamp) (:meaning "Creation time."))
   (property :creq/actor-kind (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:allowed-values ["human" "agent"]) (:meaning "Who acted last."))
+  (property :creq/recurrence (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:allowed-values ["none" "weekly" "biweekly" "monthly"]) (:meaning "Whether the decided meeting repeats."))
+  (property :creq/recurrence-count (:domain :chosei/ChoseiRequest) (:range :kotoba/I64) (:meaning "How many meetings a recurring request schedules (2..52)."))
+  (property :creq/updated-at (:domain :chosei/ChoseiRequest) (:range :kotoba/Timestamp) (:meaning "Last change."))
 
   (property :cslot/slot-id (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:meaning "Slot id."))
   (property :cslot/request-id (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:meaning "Request the slot belongs to."))
@@ -110,6 +130,27 @@
   (property :cinv/consent-record-digest (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:meaning "SHA-256 of the consent record covering this send."))
   (property :cinv/sent-at (:domain :chosei/ChoseiInvitation) (:range :kotoba/Timestamp) (:meaning "Send time."))
   (property :cinv/actor-kind (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:allowed-values ["human"]) (:meaning "Only a person sends to outside participants."))
+  (property :cinv/state (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:allowed-values ["active" "revoked"]) (:meaning "A share link can be revoked; a delivered send stays delivered."))
+  (property :cinv/revoked-at (:domain :chosei/ChoseiInvitation) (:range :kotoba/Timestamp) (:meaning "Revocation time."))
+
+  (property :cpar/participant-id (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:meaning "Participant id."))
+  (property :cpar/request-id (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:meaning "Request the participant is asked to answer."))
+  (property :cpar/participant-handle (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:meaning "Opaque handle the participant answers with."))
+  (property :cpar/person-id (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:meaning "renrakusaki Person id (a reference, never a copy)."))
+  (property :cpar/status (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:allowed-values ["invited" "removed"]) (:meaning "Participant state."))
+  (property :cpar/invited-at (:domain :chosei/ChoseiParticipant) (:range :kotoba/Timestamp) (:meaning "When the participant was added."))
+  (property :cpar/actor-kind (:domain :chosei/ChoseiParticipant) (:range :kotoba/String) (:allowed-values ["human" "agent"]) (:meaning "Who acted last."))
+
+  (property :crem/reminder-id (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:meaning "Reminder id."))
+  (property :crem/request-id (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:meaning "Request the reminder is about."))
+  (property :crem/channel (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:allowed-values ["in-app" "external-send"]) (:meaning "In-app notice, or a send to outside destinations."))
+  (property :crem/recipient-count (:domain :chosei/ChoseiReminder) (:range :kotoba/I64) (:meaning "How many non-answerers were reminded (never who)."))
+  (property :crem/consent-scope (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:allowed-values ["notice-record" "explicit-per-operation" "owner-only"]) (:meaning "KOTOBA-164 tier computed for this reminder."))
+  (property :crem/consent-record-digest (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:meaning "SHA-256 of the consent record covering an external reminder."))
+  (property :crem/consent-expires-at (:domain :chosei/ChoseiReminder) (:range :kotoba/Timestamp) (:meaning "When that consent record expires."))
+  (property :crem/owner-confirmed (:domain :chosei/ChoseiReminder) (:range :kotoba/Bool) (:meaning "The person confirmed this exact send (owner-only tier)."))
+  (property :crem/sent-at (:domain :chosei/ChoseiReminder) (:range :kotoba/Timestamp) (:meaning "Send time."))
+  (property :crem/actor-kind (:domain :chosei/ChoseiReminder) (:range :kotoba/String) (:allowed-values ["human" "agent"]) (:meaning "Agents may only send in-app reminders."))
 
   ; ============================================================================
   ; 3. Relations
@@ -120,16 +161,32 @@
   (relation :chosei/slot-availabilities (:domain :chosei/CandidateSlot) (:range :chosei/Availability) (:cardinality :one-to-many) (:foreign-key :cavl/slot-id) (:one-name "slot") (:many-name "availabilities") (:meaning "Answers for the slot."))
   (relation :chosei/request-decisions (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiDecision) (:cardinality :one-to-many) (:foreign-key :cdec/request-id) (:one-name "request") (:many-name "decisions") (:meaning "Decision of the request (at most one is accepted by the rules)."))
   (relation :chosei/request-invitations (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiInvitation) (:cardinality :one-to-many) (:foreign-key :cinv/request-id) (:one-name "request") (:many-name "invitations") (:meaning "Consent-gated shares of the request."))
-  (relation :chosei/decision-yotei-event (:domain :chosei/ChoseiDecision) (:range :yotei/CalendarEvent) (:cardinality :many-to-one) (:foreign-key :cdec/yotei-event-id) (:cross-ontology "network-awai/app-yotei") (:meaning "The Yotei event the decision created. Cross-ontology: not projected as a Maker link."))
+  (relation :chosei/request-participants (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiParticipant) (:cardinality :one-to-many) (:foreign-key :cpar/request-id) (:one-name "request") (:many-name "participants") (:meaning "People asked to answer the request."))
+  (relation :chosei/request-reminders (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiReminder) (:cardinality :one-to-many) (:foreign-key :crem/request-id) (:one-name "request") (:many-name "reminders") (:meaning "Reminders sent for the request."))
+  (relation :chosei/decision-yotei-event (:domain :chosei/ChoseiDecision) (:range :yotei/CalendarEvent) (:cardinality :many-to-one) (:foreign-key :cdec/yotei-event-id) (:cross-ontology "network-awai/app-yotei") (:range-primary-key "eventId") (:range-plural "Calendar Events") (:one-name "yoteiEvent") (:many-name "choseiDecisions") (:meaning "The Yotei event the decision created. Imported by reference (Maker importOntologyEntity), never copied."))
+  (relation :chosei/participant-person (:domain :chosei/ChoseiParticipant) (:range :renrakusaki/Person) (:cardinality :many-to-one) (:foreign-key :cpar/person-id) (:cross-ontology "network-awai/app-renrakusaki") (:range-primary-key "personId") (:range-plural "People") (:one-name "person") (:many-name "choseiParticipations") (:meaning "The renrakusaki Person behind a participant. Imported by reference, never copied."))
 
   ; ============================================================================
-  ; 4. Actions (7)
+  ; 4. Actions (21)
   ; ============================================================================
 
   (action :chosei/create-chosei-request
     (:osdk-kind :create) (:object :chosei/ChoseiRequest) (:display-name "日程調整を作成する")
+    (:params [:creq/request-id :creq/title :creq/organizer-handle :creq/duration-minutes :creq/status :creq/answer-deadline-at :creq/created-at :creq/actor-kind :creq/recurrence :creq/recurrence-count])
+    (:optional [:creq/recurrence :creq/recurrence-count])
     (:restrict {:creq/status ["open"] :creq/actor-kind ["human" "agent"]})
-    (:meaning "chosei.request.create: open a new request."))
+    (:meaning "chosei.request.create: open a new request, optionally for a recurring meeting."))
+
+  (action :chosei/update-chosei-request
+    (:osdk-kind :modify) (:object :chosei/ChoseiRequest) (:display-name "日程調整を編集する")
+    (:params [:creq/title :creq/duration-minutes :creq/actor-kind :creq/updated-at])
+    (:optional [:creq/title :creq/duration-minutes])
+    (:meaning "chosei.request.update: rename an open request or change the meeting length."))
+
+  (action :chosei/extend-answer-deadline
+    (:osdk-kind :modify) (:object :chosei/ChoseiRequest) (:display-name "回答期限を延ばす")
+    (:params [:creq/answer-deadline-at :creq/actor-kind :creq/updated-at])
+    (:meaning "chosei.request.deadline: move the answer deadline of an open request later."))
 
   (action :chosei/add-candidate-slot
     (:osdk-kind :create) (:object :chosei/CandidateSlot) (:display-name "候補日時を追加する")
@@ -142,10 +199,24 @@
     (:restrict {:cslot/status ["removed"] :cslot/actor-kind ["human" "agent"]})
     (:meaning "chosei.slot.remove: withdraw a candidate time; answers for it stop counting."))
 
+  (action :chosei/delete-candidate-slot
+    (:osdk-kind :delete) (:object :chosei/CandidateSlot) (:display-name "候補日時を削除する")
+    (:meaning "chosei.slot.delete: delete a removed slot that has no answers left."))
+
   (action :chosei/answer-availability
     (:osdk-kind :create) (:object :chosei/Availability) (:display-name "都合を回答する")
     (:restrict {:cavl/answer ["yes" "maybe" "no"] :cavl/actor-kind ["human"]})
     (:meaning "chosei.availability.answer: a participant answers yes / maybe / no for a slot."))
+
+  (action :chosei/change-availability
+    (:osdk-kind :modify) (:object :chosei/Availability) (:display-name "回答を変更する")
+    (:params [:cavl/answer :cavl/answered-at :cavl/actor-kind])
+    (:restrict {:cavl/actor-kind ["human"]})
+    (:meaning "chosei.availability.change: a participant changes an answer before the deadline."))
+
+  (action :chosei/withdraw-availability
+    (:osdk-kind :delete) (:object :chosei/Availability) (:display-name "回答を取り消す")
+    (:meaning "chosei.availability.withdraw: a participant takes an answer back before the deadline."))
 
   (action :chosei/decide-chosei-slot
     (:osdk-kind :create) (:object :chosei/ChoseiDecision) (:display-name "日程を確定する")
@@ -153,14 +224,59 @@
     (:invokes "network-awai/app-yotei#save-calendar-event")
     (:meaning "chosei.decision.confirm: a person confirms one active slot; this creates the Yotei CalendarEvent."))
 
+  (action :chosei/delete-chosei-decision
+    (:osdk-kind :delete) (:object :chosei/ChoseiDecision) (:display-name "確定記録を削除する")
+    (:meaning "chosei.decision.delete: delete the decision of a request that was cancelled afterwards."))
+
   (action :chosei/cancel-chosei-request
     (:osdk-kind :modify) (:object :chosei/ChoseiRequest) (:display-name "日程調整を取り消す")
     (:params [:creq/status :creq/actor-kind])
     (:restrict {:creq/status ["cancelled"] :creq/actor-kind ["human"]})
-    (:meaning "chosei.request.cancel: a person cancels an open request."))
+    (:meaning "chosei.request.cancel: a person cancels an open or decided request."))
+
+  (action :chosei/delete-chosei-request
+    (:osdk-kind :delete) (:object :chosei/ChoseiRequest) (:display-name "日程調整を削除する")
+    (:meaning "chosei.request.delete: delete a cancelled request with nothing left attached."))
 
   (action :chosei/send-chosei-invitation
     (:osdk-kind :create) (:object :chosei/ChoseiInvitation) (:display-name "参加者に案内する")
+    (:params [:cinv/invitation-id :cinv/request-id :cinv/channel :cinv/destination-digest :cinv/consent-scope :cinv/consent-record-digest :cinv/sent-at :cinv/actor-kind])
     (:restrict {:cinv/channel ["share-link" "external-send"] :cinv/consent-scope ["explicit-per-operation" "owner-only"] :cinv/actor-kind ["human"]})
     (:consent-rule "KOTOBA-164")
-    (:meaning "chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.")))
+    (:meaning "chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts."))
+
+  (action :chosei/revoke-chosei-invitation
+    (:osdk-kind :modify) (:object :chosei/ChoseiInvitation) (:display-name "案内を取り消す")
+    (:params [:cinv/state :cinv/revoked-at])
+    (:restrict {:cinv/state ["revoked"]})
+    (:meaning "chosei.invitation.revoke: revoke a share link (a delivered send cannot be recalled)."))
+
+  (action :chosei/delete-chosei-invitation
+    (:osdk-kind :delete) (:object :chosei/ChoseiInvitation) (:display-name "案内記録を削除する")
+    (:meaning "chosei.invitation.delete: delete the record of a revoked link, or of a send to a cancelled request."))
+
+  (action :chosei/add-chosei-participant
+    (:osdk-kind :create) (:object :chosei/ChoseiParticipant) (:display-name "参加者を追加する")
+    (:params [:cpar/participant-id :cpar/request-id :cpar/participant-handle :cpar/person-id :cpar/invited-at :cpar/actor-kind])
+    (:meaning "chosei.participant.add: expect a renrakusaki Person to answer an open request."))
+
+  (action :chosei/remove-chosei-participant
+    (:osdk-kind :modify) (:object :chosei/ChoseiParticipant) (:display-name "参加者を外す")
+    (:params [:cpar/status :cpar/actor-kind])
+    (:restrict {:cpar/status ["removed"]})
+    (:meaning "chosei.participant.remove: stop expecting an answer from a participant."))
+
+  (action :chosei/delete-chosei-participant
+    (:osdk-kind :delete) (:object :chosei/ChoseiParticipant) (:display-name "参加者記録を削除する")
+    (:meaning "chosei.participant.delete: delete a removed participant who left no answers."))
+
+  (action :chosei/send-answer-reminder
+    (:osdk-kind :create) (:object :chosei/ChoseiReminder) (:display-name "未回答者に催促する")
+    (:params [:crem/reminder-id :crem/request-id :crem/channel :crem/recipient-count :crem/consent-record-digest :crem/consent-expires-at :crem/owner-confirmed :crem/sent-at :crem/actor-kind])
+    (:optional [:crem/consent-record-digest :crem/consent-expires-at])
+    (:consent-rule "KOTOBA-164")
+    (:meaning "chosei.reminder.send: remind the participants who have not answered every active slot, before the deadline. Consent-gated (osdk/consent.mts)."))
+
+  (action :chosei/delete-answer-reminder
+    (:osdk-kind :delete) (:object :chosei/ChoseiReminder) (:display-name "催促記録を削除する")
+    (:meaning "chosei.reminder.delete: delete a reminder record.")))

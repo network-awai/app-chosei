@@ -24,7 +24,9 @@ export namespace ChoseiInvitation {
     | 'destinationDigest'
     | 'invitationId'
     | 'requestId'
-    | 'sentAt';
+    | 'revokedAt'
+    | 'sentAt'
+    | 'state';
 
   export interface Links {
     readonly request: $SingleLinkAccessor<ChoseiRequest>;
@@ -76,9 +78,21 @@ export namespace ChoseiInvitation {
     /**
      *   property status: active
      *
+     *   display name: 'RevokedAt'
+     */
+    readonly revokedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SentAt'
      */
     readonly sentAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'State'
+     */
+    readonly state: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -171,9 +185,21 @@ export interface ChoseiInvitation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RevokedAt'
+       */
+      revokedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SentAt'
        */
       sentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'State'
+       */
+      state: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiInvitation';
     status: 'ACTIVE';

@@ -14,8 +14,9 @@
     "generate": "node project-ontology.mts && node generate-sdk.mts --write && pnpm run build-sdk",
     "verify": "node project-ontology.mts --check && node generate-sdk.mts",
     "typecheck": "pnpm run build-sdk && tsc --noEmit -p tsconfig.json",
-    "test": "pnpm run build-sdk && node --test chosei.test.mts",
-    "check": "pnpm run verify && pnpm run typecheck && pnpm run test"
+    "test": "pnpm run build-sdk && node --test osdk.test.mts",
+    "check": "pnpm run verify && pnpm run typecheck && pnpm run test && node cli.mts validate",
+    "validate": "node cli.mts validate"
   },
   "dependencies": {
     "@osdk/api": "2.101.0",

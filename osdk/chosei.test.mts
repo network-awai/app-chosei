@@ -6,6 +6,7 @@ import * as sdk from "./sdk/dist/index.js";
 import { actions as semanticActions } from "./sdk/semantic-actions.ts";
 import { loadOntology, renderContractMts, renderOntologyMts } from "./project-ontology.mts";
 import { readForms } from "./kotoba-reader.mts";
+import { loadActionSpecs } from "./ontology-runtime.mts";
 import { ACTIONS, CROSS_ONTOLOGY_LINKS, OBJECT_TYPES, ONTOLOGY_RID } from "./oac-contract.mts";
 import {
   addSlot, answer, assertPiiFreeHandle, cancel, ChoseiRuleError, decide, removeSlot, tally, validateRequest,
@@ -31,7 +32,7 @@ test("the .kotoba module is canonical: generated ontology.mts and oac-contract.m
   const o = loadOntology();
   assert.equal(await readFile(join(osdkDir, "ontology.mts"), "utf8"), renderOntologyMts(o));
   assert.equal(await readFile(join(osdkDir, "oac-contract.mts"), "utf8"), renderContractMts(o));
-  assert.deepEqual(o.klasses.map((k) => k.apiName), ["ChoseiRequest", "CandidateSlot", "Availability", "ChoseiDecision", "ChoseiInvitation"]);
+  assert.deepEqual(o.klasses.map((k) => k.apiName), ["ChoseiRequest", "CandidateSlot", "Availability", "ChoseiDecision", "ChoseiInvitation", "ChoseiParticipant", "ChoseiReminder"]);
   assert.equal(ONTOLOGY_RID, "ri.ontology.main.ontology.network-awai-app-chosei-v1");
 });
 
@@ -40,15 +41,28 @@ test("the reader rejects EDN reader tags and unbalanced forms", () => {
   assert.throws(() => readForms("(a [b)"), /unexpected \)|missing/);
 });
 
-test("ontology.json has the five object types, seven declarative actions and no function rules", async () => {
+test("ontology.json has the seven object types, create / change / delete actions and no function rules", async () => {
   const raw = JSON.parse(await readFile(join(osdkDir, "ontology.json"), "utf8"));
   const objects = Object.keys(raw.ontology.objectTypes).sort();
-  assert.deepEqual(objects, ["Availability", "CandidateSlot", "ChoseiDecision", "ChoseiInvitation", "ChoseiRequest"].sort());
+  assert.deepEqual(objects, ["Availability", "CandidateSlot", "ChoseiDecision", "ChoseiInvitation", "ChoseiParticipant", "ChoseiReminder", "ChoseiRequest"].sort());
+  // Yotei CalendarEvent and renrakusaki Person are imported by reference, never copied.
+  assert.deepEqual(Object.keys(raw.importedOntology?.objectTypes ?? {}).sort(), ["CalendarEvent", "Person"]);
+  assert.ok("chosei-decision-yotei-event" in raw.ontology.linkTypes && "chosei-participant-person" in raw.ontology.linkTypes);
   const actionNames = Object.keys(raw.ontology.actionTypes).sort();
   assert.deepEqual(actionNames, [
-    "add-candidate-slot", "answer-availability", "cancel-chosei-request", "create-chosei-request",
-    "decide-chosei-slot", "remove-candidate-slot", "send-chosei-invitation",
+    "add-candidate-slot", "add-chosei-participant", "answer-availability", "cancel-chosei-request", "change-availability",
+    "create-chosei-request", "decide-chosei-slot", "delete-answer-reminder", "delete-candidate-slot", "delete-chosei-decision",
+    "delete-chosei-invitation", "delete-chosei-participant", "delete-chosei-request", "extend-answer-deadline",
+    "remove-candidate-slot", "remove-chosei-participant", "revoke-chosei-invitation", "send-answer-reminder",
+    "send-chosei-invitation", "update-chosei-request", "withdraw-availability",
   ]);
+  // Every object type has a create and a delete action, and all but the answer-only decision a change.
+  const kinds = new Map<string, Set<string>>();
+  for (const a of Object.values(loadActionSpecs(raw))) kinds.set(a.objectType, (kinds.get(a.objectType) ?? new Set()).add(a.kind));
+  for (const o of objects) {
+    const k = kinds.get(o) ?? new Set();
+    assert.ok(k.has("create") && k.has("delete") && (k.has("modify") || o === "ChoseiDecision" || o === "ChoseiReminder"), `${o}: ${[...k]}`);
+  }
   for (const [name, entry] of Object.entries<any>(raw.ontology.actionTypes)) {
     const rules = entry.actionType.actionTypeLogic.logic.rules;
     assert(rules.length > 0 && rules.every((r: { type: string }) => r.type !== "functionRule"), name);
@@ -96,7 +110,8 @@ test("request, slot, answer, decide and cancel rules", () => {
   const decided = decide(request, slots, [], decision, "human");
   assert.equal(decided.status, "decided");
   assert.throws(() => decide(request, slots, [decision], decision, "human"), rule("CHOSEI_ALREADY_DECIDED"));
-  assert.throws(() => cancel(decided, "human"), rule("CHOSEI_REQUEST_NOT_OPEN"));
+  assert.equal(cancel(decided, "human").status, "cancelled");
+  assert.throws(() => cancel({ ...request, status: "cancelled" }, "human"), rule("CHOSEI_REQUEST_ALREADY_CANCELLED"));
   assert.throws(() => cancel(request, "agent"), rule("CHOSEI_CANCEL_HUMAN_ONLY"));
   assert.equal(cancel(request, "human").status, "cancelled");
   assert.throws(() => addSlot({ ...request, status: "cancelled" }, [], slot("s9", "2026-12-24T01:00:00.000Z")), rule("CHOSEI_REQUEST_NOT_OPEN"));
@@ -105,7 +120,8 @@ test("request, slot, answer, decide and cancel rules", () => {
 test("deciding a slot builds Yotei's save-calendar-event parameters, without copying the event type", () => {
   assert.equal(YOTEI_ACTION, "network-awai/app-yotei#save-calendar-event");
   assert.deepEqual(CROSS_ONTOLOGY_LINKS, [
-    { apiName: "decision-yotei-event", from: "ChoseiDecision", foreignKey: "yoteiEventId", toOntology: "network-awai/app-yotei", toObjectType: "CalendarEvent" },
+    { apiName: "decision-yotei-event", from: "ChoseiDecision", foreignKey: "yoteiEventId", toOntology: "network-awai/app-yotei", toObjectType: "CalendarEvent", toPrimaryKey: "eventId", linkType: "chosei-decision-yotei-event" },
+    { apiName: "participant-person", from: "ChoseiParticipant", foreignKey: "personId", toOntology: "network-awai/app-renrakusaki", toObjectType: "Person", toPrimaryKey: "personId", linkType: "chosei-participant-person" },
   ]);
   assert.ok(!("CalendarEvent" in OBJECT_TYPES));
   const s = slot("s1", "2026-12-21T10:00:00+09:00");
