@@ -1,6 +1,7 @@
 // Scheduling rules for Chosei. Pure and fail-closed; the allowed values come from the
 // generated oac-contract.mts so the rules cannot drift from ontology/chosei.oac.kotoba.
 import { ACTIONS, OBJECT_TYPES } from "./oac-contract.mts";
+import { RuleError } from "./ontology-runtime.mts";
 
 export type Answer = "yes" | "maybe" | "no";
 export type RequestStatus = "open" | "decided" | "cancelled";
@@ -10,7 +11,8 @@ export interface CandidateSlot { slotId: string; requestId: string; startsAt: st
 export interface Availability { availabilityId: string; requestId: string; slotId: string; participantHandle: string; answer: Answer; answeredAt: string }
 export interface ChoseiDecision { decisionId: string; requestId: string; slotId: string; yoteiEventId: string; decidedAt: string }
 
-export class ChoseiRuleError extends Error {}
+/** A RuleError, so the ontology runtime turns it into a fail-closed action result. */
+export class ChoseiRuleError extends RuleError {}
 const fail = (code: string): never => { throw new ChoseiRuleError(code); };
 
 export const MAX_TITLE_LENGTH = 160;
@@ -105,9 +107,9 @@ export function decide(request: ChoseiRequest, slots: readonly CandidateSlot[], 
   return { ...request, status: "decided" };
 }
 
-/** cancel-chosei-request: a person cancels an open request. */
+/** cancel-chosei-request: a person cancels an open or decided request (the meeting is called off). */
 export function cancel(request: ChoseiRequest, actorKind: string): ChoseiRequest {
   if (!(ACTIONS["cancel-chosei-request"].allowedValues.actorKind as readonly string[]).includes(actorKind)) fail("CHOSEI_CANCEL_HUMAN_ONLY");
-  if (request.status !== "open") fail("CHOSEI_REQUEST_NOT_OPEN");
+  if (request.status === "cancelled") fail("CHOSEI_REQUEST_ALREADY_CANCELLED");
   return { ...request, status: "cancelled" };
 }

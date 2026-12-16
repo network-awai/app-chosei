@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ChoseiRequest } from './ChoseiRequest.js';
+import type { CalendarEvent } from './CalendarEvent.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,6 +21,7 @@ export namespace ChoseiDecision {
 
   export interface Links {
     readonly request: $SingleLinkAccessor<ChoseiRequest>;
+    readonly yoteiEvent: $SingleLinkAccessor<CalendarEvent>;
   }
 
   export interface Props {
@@ -101,6 +103,7 @@ export interface ChoseiDecision extends $ObjectTypeDefinition {
     inverseInterfaceMap: {};
     links: {
       request: $ObjectMetadata.Link<ChoseiRequest, false>;
+      yoteiEvent: $ObjectMetadata.Link<CalendarEvent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'decisionId';

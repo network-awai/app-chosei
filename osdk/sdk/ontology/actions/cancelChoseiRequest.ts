@@ -33,7 +33,7 @@ export namespace cancelChoseiRequest {
   };
 
   /**
-   * chosei.request.cancel: a person cancels an open request.
+   * chosei.request.cancel: a person cancels an open or decided request.
    */
   export interface Params {
     readonly actorKind: ActionParam.PrimitiveType<'string'>;
@@ -46,7 +46,7 @@ export namespace cancelChoseiRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * chosei.request.cancel: a person cancels an open request.
+     * chosei.request.cancel: a person cancels an open or decided request.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: cancelChoseiRequest.Params,
@@ -61,7 +61,7 @@ export namespace cancelChoseiRequest {
 }
 
 /**
- * chosei.request.cancel: a person cancels an open request.
+ * chosei.request.cancel: a person cancels an open or decided request.
  * @param {ActionParam.PrimitiveType<"string">} actorKind
  * @param {ActionParam.ObjectType<ChoseiRequest>} objectToModifyParameter
  * @param {ActionParam.PrimitiveType<"string">} status
@@ -69,7 +69,7 @@ export namespace cancelChoseiRequest {
 export interface cancelChoseiRequest extends ActionDefinition<cancelChoseiRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'cancelChoseiRequest';
-    description: 'chosei.request.cancel: a person cancels an open request.';
+    description: 'chosei.request.cancel: a person cancels an open or decided request.';
     displayName: '日程調整を取り消す';
     modifiedEntities: {
       ChoseiRequest: {

@@ -21,8 +21,8 @@ const RANGE: Record<string, { prop: string; param: string; ts: string }> = {
 
 interface Prop { id: string; apiName: string; domain: string; range: string; allowed: string[] | null; meaning: string }
 interface Klass { id: string; apiName: string; varName: string; displayName: string; plural: string; pk: string; title: string; meaning: string; props: Prop[] }
-interface Relation { id: string; domain: string; range: string; fk: string; oneName?: string; manyName?: string; crossOntology?: string; meaning: string }
-interface Action { id: string; apiName: string; kind: "create" | "modify"; object: string; displayName: string; params: string[] | null; restrict: Map<string, string[]>; invokes?: string; consentRule?: string; meaning: string }
+interface Relation { id: string; domain: string; range: string; fk: string; oneName?: string; manyName?: string; crossOntology?: string; rangePrimaryKey?: string; rangePlural?: string; meaning: string }
+interface Action { id: string; apiName: string; kind: "create" | "modify" | "delete"; object: string; displayName: string; params: string[] | null; optional: string[]; restrict: Map<string, string[]>; invokes?: string; consentRule?: string; meaning: string }
 
 export function loadOntology(src = readFileSync(KOTOBA_PATH, "utf8")) {
   const [root, ...extra] = readForms(src);
@@ -70,14 +70,19 @@ export function loadOntology(src = readFileSync(KOTOBA_PATH, "utf8")) {
     return {
       id: kw(d.items[1])!, domain: kw(c.get("domain"))!, range: kw(c.get("range"))!, fk: kw(c.get("foreign-key"))!,
       oneName: str(c.get("one-name")), manyName: str(c.get("many-name")), crossOntology: str(c.get("cross-ontology")),
+      rangePrimaryKey: str(c.get("range-primary-key")), rangePlural: str(c.get("range-plural")),
       meaning: str(c.get("meaning")) ?? "",
     };
   });
+  for (const r of relations) {
+    if (r.crossOntology && (!r.rangePrimaryKey || !r.rangePlural || !r.oneName || !r.manyName))
+      throw new Error(`${r.id}: a cross-ontology relation needs :range-primary-key, :range-plural, :one-name and :many-name`);
+  }
   const actions: Action[] = byHead("action").map((d) => {
     const id = kw(d.items[1])!;
     const c = clauses(d.items.slice(2));
     const kind = kw(c.get("osdk-kind"));
-    if (kind !== "create" && kind !== "modify") throw new Error(`${id}: osdk-kind must be :create or :modify`);
+    if (kind !== "create" && kind !== "modify" && kind !== "delete") throw new Error(`${id}: osdk-kind must be :create, :modify or :delete`);
     const restrictForm = c.get("restrict");
     const restrict = new Map<string, string[]>();
     if (restrictForm?.t === "map") for (const [k, v] of restrictForm.entries) restrict.set(kw(k)!, items(v).map((x) => str(x)!));
@@ -88,9 +93,14 @@ export function loadOntology(src = readFileSync(KOTOBA_PATH, "utf8")) {
       if (!p) throw new Error(`${id}: restrict names ${k}, not a property of ${object}`);
       if (p.allowed && vals.some((v) => !p.allowed!.includes(v))) throw new Error(`${id}: restrict ${k} outside its allowed values`);
     }
+    const params = c.has("params") ? items(c.get("params")).map((x) => kw(x)!) : null;
+    const optional = c.has("optional") ? items(c.get("optional")).map((x) => kw(x)!) : [];
+    for (const k of [...(params ?? []), ...optional]) if (!own.some((x) => x.id === k)) throw new Error(`${id}: ${k} is not a property of ${object}`);
+    if (optional.some((k) => params && !params.includes(k))) throw new Error(`${id}: :optional names a parameter missing from :params`);
+    if (kind === "delete" && (params || optional.length || restrict.size)) throw new Error(`${id}: a delete action takes only the object`);
     return {
       id, apiName: local(id), kind, object, displayName: str(c.get("display-name"))!,
-      params: c.has("params") ? items(c.get("params")).map((x) => kw(x)!) : null, restrict,
+      params, optional, restrict,
       invokes: str(c.get("invokes")), consentRule: str(c.get("consent-rule")), meaning: str(c.get("meaning")) ?? "",
     };
   });
@@ -103,7 +113,12 @@ const q = (s: string) => JSON.stringify(s);
 const HEADER = "// GENERATED from ontology/chosei.oac.kotoba by osdk/project-ontology.mts. Do not edit by hand.\n";
 
 export function renderOntologyMts(o: LoadedOntology): string {
-  const L: string[] = [HEADER, 'import { defineCreateObjectAction, defineLink, defineModifyObjectAction, defineObject } from "@osdk/maker";', ""];
+  const L: string[] = [
+    HEADER,
+    'import { defineCreateObjectAction, defineDeleteObjectAction, defineLink, defineModifyObjectAction, defineObject } from "@osdk/maker";',
+    'import { foreignObject } from "./maker-kit.mts";',
+    "",
+  ];
   L.push("const oneOf = (values: readonly string[]) => ({", '  type: "oneOf" as const,', "  oneOf: values.map((value) => ({ label: value, value: { type: \"string\" as const, string: value } })),", "});", "");
   for (const k of o.klasses) {
     L.push(`// ${k.meaning}`, `export const ${k.varName} = defineObject({`, `  apiName: ${q(k.apiName)},`, `  displayName: ${q(k.displayName)},`,
@@ -112,8 +127,25 @@ export function renderOntologyMts(o: LoadedOntology): string {
     L.push("  },", "});", "");
   }
   const kOf = (id: string) => o.klasses.find((k) => k.id === id);
+  const spaced = (s: string) => s.replace(/([a-z])([A-Z])/g, "$1 $2");
+  const refs = new Map<string, string>();
+  for (const r of o.relations.filter((x) => x.crossOntology)) {
+    const api = local(r.range);
+    if (refs.has(api)) continue;
+    const v = `${lowerFirst(api)}Ref`;
+    refs.set(api, v);
+    L.push(`// ${api} lives in ${r.crossOntology}: imported by api name and primary key, never copied.`,
+      `export const ${v} = foreignObject(${q(api)}, ${q(spaced(api))}, ${q(r.rangePlural!)}, ${q(r.rangePrimaryKey!)});`, "");
+  }
   for (const r of o.relations) {
-    if (r.crossOntology) { L.push(`// ${local(r.id)} -> ${r.range} lives in ${r.crossOntology}; recorded in oac-contract.mts, not a Maker link.`, ""); continue; }
+    if (r.crossOntology) {
+      const many = kOf(r.domain)!;
+      L.push(`// ${r.meaning}`, `export const ${camel(local(r.id))}Link = defineLink({`, `  apiName: ${q(`chosei-${local(r.id)}`)},`,
+        `  one: { object: ${refs.get(local(r.range))}, metadata: { apiName: ${q(r.manyName!)} } },`,
+        `  toMany: { object: ${many.varName}, metadata: { apiName: ${q(r.oneName!)} } },`,
+        `  manyForeignKeyProperty: ${q(camel(local(r.fk)))},`, "} as never);", "");
+      continue;
+    }
     const one = kOf(r.domain)!, many = kOf(r.range)!;
     L.push(`// ${r.meaning}`, `export const ${camel(local(r.id))}Link = defineLink({`, `  apiName: ${q(`chosei-${local(r.id)}`)},`,
       `  one: { object: ${one.varName}, metadata: { apiName: ${q(r.manyName!)} } },`,
@@ -122,8 +154,13 @@ export function renderOntologyMts(o: LoadedOntology): string {
   }
   for (const a of o.actions) {
     const k = kOf(a.object)!;
+    if (a.kind === "delete") {
+      L.push(`// ${a.meaning}`, `export const ${camel(a.apiName)} = defineDeleteObjectAction({`, `  objectType: ${k.varName},`,
+        `  apiName: ${q(a.apiName)},`, `  displayName: ${q(a.displayName)},`, `  description: ${q(a.meaning)},`, "});", "");
+      continue;
+    }
     const params = a.params ? k.props.filter((p) => a.params!.includes(p.id)) : k.props;
-    const excluded = a.kind === "modify" ? k.props.filter((p) => !params.includes(p) && p.apiName !== k.pk) : [];
+    const excluded = a.kind === "modify" || a.params ? k.props.filter((p) => !params.includes(p) && p.apiName !== k.pk) : [];
     L.push(`// ${a.meaning}`, `export const ${camel(a.apiName)} = ${a.kind === "create" ? "defineCreateObjectAction" : "defineModifyObjectAction"}({`,
       `  objectType: ${k.varName},`, `  apiName: ${q(a.apiName)},`, `  displayName: ${q(a.displayName)},`, `  description: ${q(a.meaning)},`);
     if (a.kind === "create") L.push('  primaryKeyOption: "userInput",');
@@ -131,7 +168,7 @@ export function renderOntologyMts(o: LoadedOntology): string {
     L.push("  parameterConfiguration: {");
     for (const p of params) {
       const allowed = a.restrict.get(p.id) ?? p.allowed;
-      L.push(`    ${p.apiName}: { customParameterType: ${q(RANGE[p.range].param)}, required: true${allowed ? `, allowedValues: oneOf(${JSON.stringify(allowed)})` : ""} },`);
+      L.push(`    ${p.apiName}: { customParameterType: ${q(RANGE[p.range].param)}, required: ${!a.optional.includes(p.id)}${allowed ? `, allowedValues: oneOf(${JSON.stringify(allowed)})` : ""} },`);
     }
     L.push("  },", "});", "");
   }
@@ -147,11 +184,13 @@ export function renderContractMts(o: LoadedOntology): string {
     kind: a.kind,
     objectType: local(a.object),
     allowedValues: Object.fromEntries([...a.restrict].map(([k, v]) => [camel(local(k)), v])),
+    optional: a.optional.map((k) => camel(local(k))),
     invokes: a.invokes ?? null,
     consentRule: a.consentRule ?? null,
   }]));
   const cross = o.relations.filter((r) => r.crossOntology).map((r) => ({
     apiName: local(r.id), from: local(r.domain), foreignKey: camel(local(r.fk)), toOntology: r.crossOntology!, toObjectType: local(r.range),
+    toPrimaryKey: r.rangePrimaryKey!, linkType: `chosei-${local(r.id)}`,
   }));
   return [
     HEADER,

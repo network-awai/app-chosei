@@ -47,6 +47,23 @@ export const OBJECT_TYPES = {
           "human",
           "agent"
         ]
+      },
+      "recurrence": {
+        "type": "string",
+        "allowedValues": [
+          "none",
+          "weekly",
+          "biweekly",
+          "monthly"
+        ]
+      },
+      "recurrenceCount": {
+        "type": "integer",
+        "allowedValues": null
+      },
+      "updatedAt": {
+        "type": "timestamp",
+        "allowedValues": null
       }
     }
   },
@@ -197,6 +214,111 @@ export const OBJECT_TYPES = {
         "allowedValues": [
           "human"
         ]
+      },
+      "state": {
+        "type": "string",
+        "allowedValues": [
+          "active",
+          "revoked"
+        ]
+      },
+      "revokedAt": {
+        "type": "timestamp",
+        "allowedValues": null
+      }
+    }
+  },
+  "ChoseiParticipant": {
+    "primaryKey": "participantId",
+    "properties": {
+      "participantId": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "requestId": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "participantHandle": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "personId": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "status": {
+        "type": "string",
+        "allowedValues": [
+          "invited",
+          "removed"
+        ]
+      },
+      "invitedAt": {
+        "type": "timestamp",
+        "allowedValues": null
+      },
+      "actorKind": {
+        "type": "string",
+        "allowedValues": [
+          "human",
+          "agent"
+        ]
+      }
+    }
+  },
+  "ChoseiReminder": {
+    "primaryKey": "reminderId",
+    "properties": {
+      "reminderId": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "requestId": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "channel": {
+        "type": "string",
+        "allowedValues": [
+          "in-app",
+          "external-send"
+        ]
+      },
+      "recipientCount": {
+        "type": "integer",
+        "allowedValues": null
+      },
+      "consentScope": {
+        "type": "string",
+        "allowedValues": [
+          "notice-record",
+          "explicit-per-operation",
+          "owner-only"
+        ]
+      },
+      "consentRecordDigest": {
+        "type": "string",
+        "allowedValues": null
+      },
+      "consentExpiresAt": {
+        "type": "timestamp",
+        "allowedValues": null
+      },
+      "ownerConfirmed": {
+        "type": "boolean",
+        "allowedValues": null
+      },
+      "sentAt": {
+        "type": "timestamp",
+        "allowedValues": null
+      },
+      "actorKind": {
+        "type": "string",
+        "allowedValues": [
+          "human",
+          "agent"
+        ]
       }
     }
   }
@@ -214,6 +336,29 @@ export const ACTIONS = {
         "agent"
       ]
     },
+    "optional": [
+      "recurrence",
+      "recurrenceCount"
+    ],
+    "invokes": null,
+    "consentRule": null
+  },
+  "update-chosei-request": {
+    "kind": "modify",
+    "objectType": "ChoseiRequest",
+    "allowedValues": {},
+    "optional": [
+      "title",
+      "durationMinutes"
+    ],
+    "invokes": null,
+    "consentRule": null
+  },
+  "extend-answer-deadline": {
+    "kind": "modify",
+    "objectType": "ChoseiRequest",
+    "allowedValues": {},
+    "optional": [],
     "invokes": null,
     "consentRule": null
   },
@@ -229,6 +374,7 @@ export const ACTIONS = {
         "agent"
       ]
     },
+    "optional": [],
     "invokes": null,
     "consentRule": null
   },
@@ -244,6 +390,15 @@ export const ACTIONS = {
         "agent"
       ]
     },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "delete-candidate-slot": {
+    "kind": "delete",
+    "objectType": "CandidateSlot",
+    "allowedValues": {},
+    "optional": [],
     "invokes": null,
     "consentRule": null
   },
@@ -260,6 +415,27 @@ export const ACTIONS = {
         "human"
       ]
     },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "change-availability": {
+    "kind": "modify",
+    "objectType": "Availability",
+    "allowedValues": {
+      "actorKind": [
+        "human"
+      ]
+    },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "withdraw-availability": {
+    "kind": "delete",
+    "objectType": "Availability",
+    "allowedValues": {},
+    "optional": [],
     "invokes": null,
     "consentRule": null
   },
@@ -271,7 +447,16 @@ export const ACTIONS = {
         "human"
       ]
     },
+    "optional": [],
     "invokes": "network-awai/app-yotei#save-calendar-event",
+    "consentRule": null
+  },
+  "delete-chosei-decision": {
+    "kind": "delete",
+    "objectType": "ChoseiDecision",
+    "allowedValues": {},
+    "optional": [],
+    "invokes": null,
     "consentRule": null
   },
   "cancel-chosei-request": {
@@ -285,6 +470,15 @@ export const ACTIONS = {
         "human"
       ]
     },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "delete-chosei-request": {
+    "kind": "delete",
+    "objectType": "ChoseiRequest",
+    "allowedValues": {},
+    "optional": [],
     "invokes": null,
     "consentRule": null
   },
@@ -304,8 +498,76 @@ export const ACTIONS = {
         "human"
       ]
     },
+    "optional": [],
     "invokes": null,
     "consentRule": "KOTOBA-164"
+  },
+  "revoke-chosei-invitation": {
+    "kind": "modify",
+    "objectType": "ChoseiInvitation",
+    "allowedValues": {
+      "state": [
+        "revoked"
+      ]
+    },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "delete-chosei-invitation": {
+    "kind": "delete",
+    "objectType": "ChoseiInvitation",
+    "allowedValues": {},
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "add-chosei-participant": {
+    "kind": "create",
+    "objectType": "ChoseiParticipant",
+    "allowedValues": {},
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "remove-chosei-participant": {
+    "kind": "modify",
+    "objectType": "ChoseiParticipant",
+    "allowedValues": {
+      "status": [
+        "removed"
+      ]
+    },
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "delete-chosei-participant": {
+    "kind": "delete",
+    "objectType": "ChoseiParticipant",
+    "allowedValues": {},
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
+  },
+  "send-answer-reminder": {
+    "kind": "create",
+    "objectType": "ChoseiReminder",
+    "allowedValues": {},
+    "optional": [
+      "consentRecordDigest",
+      "consentExpiresAt"
+    ],
+    "invokes": null,
+    "consentRule": "KOTOBA-164"
+  },
+  "delete-answer-reminder": {
+    "kind": "delete",
+    "objectType": "ChoseiReminder",
+    "allowedValues": {},
+    "optional": [],
+    "invokes": null,
+    "consentRule": null
   }
 } as const;
 export const CROSS_ONTOLOGY_LINKS = [
@@ -314,6 +576,17 @@ export const CROSS_ONTOLOGY_LINKS = [
     "from": "ChoseiDecision",
     "foreignKey": "yoteiEventId",
     "toOntology": "network-awai/app-yotei",
-    "toObjectType": "CalendarEvent"
+    "toObjectType": "CalendarEvent",
+    "toPrimaryKey": "eventId",
+    "linkType": "chosei-decision-yotei-event"
+  },
+  {
+    "apiName": "participant-person",
+    "from": "ChoseiParticipant",
+    "foreignKey": "personId",
+    "toOntology": "network-awai/app-renrakusaki",
+    "toObjectType": "Person",
+    "toPrimaryKey": "personId",
+    "linkType": "chosei-participant-person"
   }
 ] as const;

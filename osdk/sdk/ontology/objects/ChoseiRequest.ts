@@ -5,6 +5,8 @@ import type { CandidateSlot } from './CandidateSlot.js';
 import type { Availability } from './Availability.js';
 import type { ChoseiDecision } from './ChoseiDecision.js';
 import type { ChoseiInvitation } from './ChoseiInvitation.js';
+import type { ChoseiParticipant } from './ChoseiParticipant.js';
+import type { ChoseiReminder } from './ChoseiReminder.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -25,14 +27,19 @@ export namespace ChoseiRequest {
     | 'createdAt'
     | 'durationMinutes'
     | 'organizerHandle'
+    | 'recurrence'
+    | 'recurrenceCount'
     | 'requestId'
     | 'status'
-    | 'title';
+    | 'title'
+    | 'updatedAt';
 
   export interface Links {
     readonly availabilities: Availability.ObjectSet;
     readonly decisions: ChoseiDecision.ObjectSet;
     readonly invitations: ChoseiInvitation.ObjectSet;
+    readonly participants: ChoseiParticipant.ObjectSet;
+    readonly reminders: ChoseiReminder.ObjectSet;
     readonly slots: CandidateSlot.ObjectSet;
   }
 
@@ -70,6 +77,18 @@ export namespace ChoseiRequest {
     /**
      *   property status: active
      *
+     *   display name: 'Recurrence'
+     */
+    readonly recurrence: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecurrenceCount'
+     */
+    readonly recurrenceCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RequestId'
      */
     readonly requestId: $PropType['string'];
@@ -85,6 +104,12 @@ export namespace ChoseiRequest {
      *   display name: 'Title'
      */
     readonly title: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'UpdatedAt'
+     */
+    readonly updatedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -129,6 +154,8 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
       availabilities: $ObjectMetadata.Link<Availability, true>;
       decisions: $ObjectMetadata.Link<ChoseiDecision, true>;
       invitations: $ObjectMetadata.Link<ChoseiInvitation, true>;
+      participants: $ObjectMetadata.Link<ChoseiParticipant, true>;
+      reminders: $ObjectMetadata.Link<ChoseiReminder, true>;
       slots: $ObjectMetadata.Link<CandidateSlot, true>;
     };
     pluralDisplayName: '';
@@ -168,6 +195,18 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Recurrence'
+       */
+      recurrence: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecurrenceCount'
+       */
+      recurrenceCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RequestId'
        */
       requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
@@ -183,6 +222,12 @@ export interface ChoseiRequest extends $ObjectTypeDefinition {
        *   display name: 'Title'
        */
       title: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'UpdatedAt'
+       */
+      updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
     rid: 'ri.ChoseiRequest';
     status: 'ACTIVE';
