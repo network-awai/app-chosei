@@ -1,0 +1,31 @@
+{
+  "name": "@itonami/app-chosei-osdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.17.1",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "description": "Palantir OSDK & Kotoba OaC package for network-awai/app-chosei (日程調整). ontology/chosei.oac.kotoba is canonical; ontology.mts, oac-contract.mts, ontology.json and sdk/ are generated.",
+  "scripts": {
+    "project": "node project-ontology.mts",
+    "build-sdk": "tsc --module NodeNext --moduleResolution NodeNext --target ES2022 --strict --skipLibCheck --declaration --outDir sdk/dist sdk/index.ts",
+    "generate": "node project-ontology.mts && node generate-sdk.mts --write && pnpm run build-sdk",
+    "verify": "node project-ontology.mts --check && node generate-sdk.mts",
+    "typecheck": "pnpm run build-sdk && tsc --noEmit -p tsconfig.json",
+    "test": "pnpm run build-sdk && node --test chosei.test.mts",
+    "check": "pnpm run verify && pnpm run typecheck && pnpm run test"
+  },
+  "dependencies": {
+    "@osdk/api": "2.101.0",
+    "@osdk/client": "2.101.0"
+  },
+  "devDependencies": {
+    "@osdk/generator": "2.101.0",
+    "@osdk/generator-converters.ontologyir": "2.101.0",
+    "@osdk/maker": "0.99.0",
+    "@types/node": "24.13.2",
+    "typescript": "5.9.3"
+  }
+}

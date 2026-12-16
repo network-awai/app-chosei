@@ -1,0 +1,166 @@
+; Canonical Pure Kotoba S-form ontology for network-awai/app-chosei (日程調整, scheduling coordination).
+;
+; This module is the only source of truth. osdk/ontology.mts is generated from it by
+; osdk/project-ontology.mts, and osdk/ontology.json and osdk/sdk/ are generated from that by
+; @osdk/maker and @osdk/generator (osdk/generate-sdk.mts). `pnpm --dir osdk run check` fails closed
+; when any generated file drifts.
+;
+; Invariants (fail-closed):
+; - PII-free records: participants are recorded only as opaque handles; invitation destinations are
+;   recorded only as a SHA-256 digest. No e-mail address, phone number or legal name is stored.
+; - Sending anything to outside participants is external transmission and is gated by the
+;   KOTOBA-164 consent-scope rule (osdk/consent.mts). Owner-only sends need the human user's own
+;   confirmation; explicit-per-operation sends need a recorded consent digest.
+; - Confirming a decision creates a Yotei CalendarEvent through the Yotei action
+;   network-awai/app-yotei#save-calendar-event. Chosei never copies the event type.
+
+(ontology network-awai.app-chosei.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :accepted)
+  (:as-of "2026-12-16")
+  (:issue "codex:awai-app-wamei-rename")
+  (:authority "network-awai/app-chosei")
+  (:iri-base "https://awai.network/ns/chosei#")
+  (:imports ["lang/ontology-as-code.kotoba"])
+  (:prefixes
+    {:chosei "https://awai.network/ns/chosei#"
+     :creq   "https://awai.network/ns/chosei/request#"
+     :cslot  "https://awai.network/ns/chosei/slot#"
+     :cavl   "https://awai.network/ns/chosei/availability#"
+     :cdec   "https://awai.network/ns/chosei/decision#"
+     :cinv   "https://awai.network/ns/chosei/invitation#"
+     :yotei  "https://awai.network/ns/yotei#"
+     :kotoba "https://kotoba-lang.org/ns/kotoba#"})
+
+  (osdk
+    (:ontology-rid "ri.ontology.main.ontology.network-awai-app-chosei-v1")
+    (:ontology-api-name "networkAwaiAppChosei")
+    (:sdk-package "@itonami/app-chosei-osdk/1"))
+
+  ; ============================================================================
+  ; 1. Classes / ObjectTypes (5)
+  ; ============================================================================
+
+  (class :chosei/ChoseiRequest
+    (:extends [:kotoba/Resource]) (:display-name "Chosei Request") (:plural "Chosei Requests")
+    (:primary-key :creq/request-id) (:title :creq/title)
+    (:meaning "A request to find a time that suits several participants."))
+
+  (class :chosei/CandidateSlot
+    (:extends [:kotoba/Resource]) (:display-name "Candidate Slot") (:plural "Candidate Slots")
+    (:primary-key :cslot/slot-id) (:title :cslot/slot-id)
+    (:meaning "One candidate time offered in a request."))
+
+  (class :chosei/Availability
+    (:extends [:kotoba/Resource]) (:display-name "Availability") (:plural "Availabilities")
+    (:primary-key :cavl/availability-id) (:title :cavl/availability-id)
+    (:meaning "One participant's yes / maybe / no answer for one candidate slot."))
+
+  (class :chosei/ChoseiDecision
+    (:extends [:kotoba/Resource]) (:display-name "Chosei Decision") (:plural "Chosei Decisions")
+    (:primary-key :cdec/decision-id) (:title :cdec/decision-id)
+    (:meaning "The confirmed slot of a request; confirming it creates a Yotei CalendarEvent."))
+
+  (class :chosei/ChoseiInvitation
+    (:extends [:kotoba/Resource]) (:display-name "Chosei Invitation") (:plural "Chosei Invitations")
+    (:primary-key :cinv/invitation-id) (:title :cinv/invitation-id)
+    (:meaning "A consent-gated share link or send to outside participants; records only a destination digest."))
+
+  ; ============================================================================
+  ; 2. Properties
+  ; ============================================================================
+
+  (property :creq/request-id (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:meaning "Request id."))
+  (property :creq/title (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:meaning "What the meeting is for (no personal data)."))
+  (property :creq/organizer-handle (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:meaning "Opaque handle of the organizer."))
+  (property :creq/duration-minutes (:domain :chosei/ChoseiRequest) (:range :kotoba/I64) (:meaning "Meeting length in minutes."))
+  (property :creq/status (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:allowed-values ["open" "decided" "cancelled"]) (:meaning "Request state."))
+  (property :creq/answer-deadline-at (:domain :chosei/ChoseiRequest) (:range :kotoba/Timestamp) (:meaning "Answers close at this time."))
+  (property :creq/created-at (:domain :chosei/ChoseiRequest) (:range :kotoba/Timestamp) (:meaning "Creation time."))
+  (property :creq/actor-kind (:domain :chosei/ChoseiRequest) (:range :kotoba/String) (:allowed-values ["human" "agent"]) (:meaning "Who acted last."))
+
+  (property :cslot/slot-id (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:meaning "Slot id."))
+  (property :cslot/request-id (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:meaning "Request the slot belongs to."))
+  (property :cslot/starts-at (:domain :chosei/CandidateSlot) (:range :kotoba/Timestamp) (:meaning "Slot start."))
+  (property :cslot/duration-minutes (:domain :chosei/CandidateSlot) (:range :kotoba/I64) (:meaning "Slot length in minutes."))
+  (property :cslot/status (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:allowed-values ["active" "removed"]) (:meaning "Slot state."))
+  (property :cslot/actor-kind (:domain :chosei/CandidateSlot) (:range :kotoba/String) (:allowed-values ["human" "agent"]) (:meaning "Who acted last."))
+
+  (property :cavl/availability-id (:domain :chosei/Availability) (:range :kotoba/String) (:meaning "Answer id."))
+  (property :cavl/request-id (:domain :chosei/Availability) (:range :kotoba/String) (:meaning "Request answered."))
+  (property :cavl/slot-id (:domain :chosei/Availability) (:range :kotoba/String) (:meaning "Slot answered."))
+  (property :cavl/participant-handle (:domain :chosei/Availability) (:range :kotoba/String) (:meaning "Opaque participant handle (never an address or name)."))
+  (property :cavl/answer (:domain :chosei/Availability) (:range :kotoba/String) (:allowed-values ["yes" "maybe" "no"]) (:meaning "Answer."))
+  (property :cavl/answered-at (:domain :chosei/Availability) (:range :kotoba/Timestamp) (:meaning "Answer time."))
+  (property :cavl/actor-kind (:domain :chosei/Availability) (:range :kotoba/String) (:allowed-values ["human"]) (:meaning "Participants answer for themselves."))
+
+  (property :cdec/decision-id (:domain :chosei/ChoseiDecision) (:range :kotoba/String) (:meaning "Decision id."))
+  (property :cdec/request-id (:domain :chosei/ChoseiDecision) (:range :kotoba/String) (:meaning "Request decided."))
+  (property :cdec/slot-id (:domain :chosei/ChoseiDecision) (:range :kotoba/String) (:meaning "Slot chosen."))
+  (property :cdec/yotei-event-id (:domain :chosei/ChoseiDecision) (:range :kotoba/String) (:meaning "Yotei CalendarEvent created for the decision."))
+  (property :cdec/decided-at (:domain :chosei/ChoseiDecision) (:range :kotoba/Timestamp) (:meaning "Decision time."))
+  (property :cdec/actor-kind (:domain :chosei/ChoseiDecision) (:range :kotoba/String) (:allowed-values ["human"]) (:meaning "Only a person confirms a decision."))
+
+  (property :cinv/invitation-id (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:meaning "Invitation id."))
+  (property :cinv/request-id (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:meaning "Request shared."))
+  (property :cinv/channel (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:allowed-values ["share-link" "external-send"]) (:meaning "Revocable share link, or a send to outside destinations."))
+  (property :cinv/destination-digest (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:meaning "SHA-256 of the destination; the destination itself is never stored."))
+  (property :cinv/consent-scope (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:allowed-values ["explicit-per-operation" "owner-only"]) (:meaning "KOTOBA-164 tier computed for this send."))
+  (property :cinv/consent-record-digest (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:meaning "SHA-256 of the consent record covering this send."))
+  (property :cinv/sent-at (:domain :chosei/ChoseiInvitation) (:range :kotoba/Timestamp) (:meaning "Send time."))
+  (property :cinv/actor-kind (:domain :chosei/ChoseiInvitation) (:range :kotoba/String) (:allowed-values ["human"]) (:meaning "Only a person sends to outside participants."))
+
+  ; ============================================================================
+  ; 3. Relations
+  ; ============================================================================
+
+  (relation :chosei/request-slots (:domain :chosei/ChoseiRequest) (:range :chosei/CandidateSlot) (:cardinality :one-to-many) (:foreign-key :cslot/request-id) (:one-name "request") (:many-name "slots") (:meaning "Candidate slots of the request."))
+  (relation :chosei/request-availabilities (:domain :chosei/ChoseiRequest) (:range :chosei/Availability) (:cardinality :one-to-many) (:foreign-key :cavl/request-id) (:one-name "request") (:many-name "availabilities") (:meaning "Answers to the request."))
+  (relation :chosei/slot-availabilities (:domain :chosei/CandidateSlot) (:range :chosei/Availability) (:cardinality :one-to-many) (:foreign-key :cavl/slot-id) (:one-name "slot") (:many-name "availabilities") (:meaning "Answers for the slot."))
+  (relation :chosei/request-decisions (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiDecision) (:cardinality :one-to-many) (:foreign-key :cdec/request-id) (:one-name "request") (:many-name "decisions") (:meaning "Decision of the request (at most one is accepted by the rules)."))
+  (relation :chosei/request-invitations (:domain :chosei/ChoseiRequest) (:range :chosei/ChoseiInvitation) (:cardinality :one-to-many) (:foreign-key :cinv/request-id) (:one-name "request") (:many-name "invitations") (:meaning "Consent-gated shares of the request."))
+  (relation :chosei/decision-yotei-event (:domain :chosei/ChoseiDecision) (:range :yotei/CalendarEvent) (:cardinality :many-to-one) (:foreign-key :cdec/yotei-event-id) (:cross-ontology "network-awai/app-yotei") (:meaning "The Yotei event the decision created. Cross-ontology: not projected as a Maker link."))
+
+  ; ============================================================================
+  ; 4. Actions (7)
+  ; ============================================================================
+
+  (action :chosei/create-chosei-request
+    (:osdk-kind :create) (:object :chosei/ChoseiRequest) (:display-name "日程調整を作成する")
+    (:restrict {:creq/status ["open"] :creq/actor-kind ["human" "agent"]})
+    (:meaning "chosei.request.create: open a new request."))
+
+  (action :chosei/add-candidate-slot
+    (:osdk-kind :create) (:object :chosei/CandidateSlot) (:display-name "候補日時を追加する")
+    (:restrict {:cslot/status ["active"] :cslot/actor-kind ["human" "agent"]})
+    (:meaning "chosei.slot.add: offer a candidate time while the request is open."))
+
+  (action :chosei/remove-candidate-slot
+    (:osdk-kind :modify) (:object :chosei/CandidateSlot) (:display-name "候補日時を取り下げる")
+    (:params [:cslot/status :cslot/actor-kind])
+    (:restrict {:cslot/status ["removed"] :cslot/actor-kind ["human" "agent"]})
+    (:meaning "chosei.slot.remove: withdraw a candidate time; answers for it stop counting."))
+
+  (action :chosei/answer-availability
+    (:osdk-kind :create) (:object :chosei/Availability) (:display-name "都合を回答する")
+    (:restrict {:cavl/answer ["yes" "maybe" "no"] :cavl/actor-kind ["human"]})
+    (:meaning "chosei.availability.answer: a participant answers yes / maybe / no for a slot."))
+
+  (action :chosei/decide-chosei-slot
+    (:osdk-kind :create) (:object :chosei/ChoseiDecision) (:display-name "日程を確定する")
+    (:restrict {:cdec/actor-kind ["human"]})
+    (:invokes "network-awai/app-yotei#save-calendar-event")
+    (:meaning "chosei.decision.confirm: a person confirms one active slot; this creates the Yotei CalendarEvent."))
+
+  (action :chosei/cancel-chosei-request
+    (:osdk-kind :modify) (:object :chosei/ChoseiRequest) (:display-name "日程調整を取り消す")
+    (:params [:creq/status :creq/actor-kind])
+    (:restrict {:creq/status ["cancelled"] :creq/actor-kind ["human"]})
+    (:meaning "chosei.request.cancel: a person cancels an open request."))
+
+  (action :chosei/send-chosei-invitation
+    (:osdk-kind :create) (:object :chosei/ChoseiInvitation) (:display-name "参加者に案内する")
+    (:restrict {:cinv/channel ["share-link" "external-send"] :cinv/consent-scope ["explicit-per-operation" "owner-only"] :cinv/actor-kind ["human"]})
+    (:consent-rule "KOTOBA-164")
+    (:meaning "chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts.")))
