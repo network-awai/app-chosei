@@ -11,7 +11,7 @@ export default defineConfig({
       "@chosei/osdk": resolve(import.meta.dirname, "../osdk/sdk/index.ts"),
       "@awai/ui/react": resolve(import.meta.dirname, "./vendor/awai-ui/react/index.js"),
       "@awai/ui/style.css": resolve(import.meta.dirname, "./vendor/awai-ui/awai-ui.css"),
-      // osdk/consent.mts hashes destinations with node:crypto; the WebView gets the same SHA-256 in TypeScript.
+      // The on-device OSDK runtime uses node:crypto; the WebView gets the same SHA-256 in TypeScript.
       "node:crypto": resolve(import.meta.dirname, "src/awai-osdk/sha256.ts"),
     },
   },

@@ -21,7 +21,7 @@ through Yotei's own `save-calendar-event` action; Chosei never copies the event 
 
 Every type has create, change and delete actions, and every action has validation rules
 (`osdk/domain-rules.mts`, fail-closed). Deciding a slot calls Yotei's `save-calendar-event`.
-For a recurring request it also calls Yotei's `set-recurrence-rule` (`osdk/yotei-bridge.mts`).
+For a recurring request it also calls Yotei's `set-recurrence-rule`.
 Answers close at the deadline, which can only move later. Reminders go only to
 non-answerers, before the deadline, at most once a day.
 
@@ -30,28 +30,26 @@ Yotei `CalendarEvent` and renrakusaki `Person` are imported by api name and prim
 (`osdk/functions.mts`) are `bestSlot`, `slotTally`, `nonAnswerers` and
 `requestsAwaitingAnswer`.
 
-Generated, never hand-edited: `osdk/ontology.mts` and `osdk/oac-contract.mts`
-(by `osdk/project-ontology.mts`), then `osdk/ontology.json` and `osdk/sdk/`
-(by `@osdk/maker` and `@osdk/generator` in `osdk/generate-sdk.mts`).
+Generated, never hand-edited: `osdk/ontology.json`, `osdk/ontology-metadata.json`,
+`osdk/sdk-manifest.json`, and `osdk/sdk/` (by `@osdk/maker` and `@osdk/generator`
+in `osdk/generate-sdk.mts` from `osdk/ontology.mts`).
 
 ## Privacy and consent
 
-- Records are PII-free: participants are opaque handles (`osdk/chosei-rules.mts`
+- Records are PII-free: participants are opaque handles (`osdk/domain-rules.mts`
   rejects anything that looks like an address, phone number or name), and invitation
   destinations are kept only as a digest.
 - Sending to outside participants is external transmission and goes through the
-  KOTOBA-164 consent-scope rule (`osdk/consent.mts`). A revocable share link is
-  `explicit-per-operation` (needs a recorded consent digest that covers the send); an
-  external send cannot be recalled, so it is `owner-only` and needs the user's own
-  confirmation as well. Agents never send outside. In-app reminders to participants are
-  a notice record (agents may send them); an external reminder is owner-only.
+  canonical consent broker (`ui/src/consent.ts` and
+  `ui/vendor/awai-ui/kotoba-client-runtime.js`). A revocable share link is
+  `explicit-per-operation` and needs an approved consent record before it is sent.
+  Agents never send outside.
 
 ## Develop
 
 ```
-pnpm --dir osdk install
-pnpm --dir osdk run generate   # after editing ontology/chosei.oac.kotoba
-pnpm --dir osdk run check      # drift checks, typecheck, action and Function tests, validate
+pnpm --dir ui install
+pnpm --dir osdk run check      # SDK drift check, typecheck, and OSDK tests
 ```
 
 The same checks run on the Awai CI (`awai-vm/osdk-check`, gad sandbox).
