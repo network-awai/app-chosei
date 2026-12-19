@@ -1,16 +1,16 @@
 ; Canonical Pure Kotoba S-form ontology for network-awai/app-chosei (日程調整, scheduling coordination).
 ;
-; This module is the only source of truth. osdk/ontology.mts is generated from it by
-; osdk/project-ontology.mts, and osdk/ontology.json and osdk/sdk/ are generated from that by
-; @osdk/maker and @osdk/generator (osdk/generate-sdk.mts). `pnpm --dir osdk run check` fails closed
-; when any generated file drifts.
+; This module is the source of truth. osdk/ontology.mts is the Maker entry point, and
+; osdk/ontology.json, osdk/ontology-metadata.json, osdk/sdk-manifest.json and osdk/sdk/ are
+; generated from it by @osdk/maker and @osdk/generator (osdk/generate-sdk.mts).
+; `pnpm --dir osdk run check` fails closed when any generated file drifts.
 ;
 ; Invariants (fail-closed):
 ; - PII-free records: participants are recorded only as opaque handles; invitation destinations are
 ;   recorded only as a SHA-256 digest. No e-mail address, phone number or legal name is stored.
 ; - Sending anything to outside participants is external transmission and is gated by the
-;   KOTOBA-164 consent-scope rule (osdk/consent.mts). Owner-only sends need the human user's own
-;   confirmation; explicit-per-operation sends need a recorded consent digest.
+;   canonical consent broker (ui/src/consent.ts and the vendored kotoba-client runtime).
+;   External sends need the human user's own confirmation in the broker.
 ; - Confirming a decision creates a Yotei CalendarEvent through the Yotei action
 ;   network-awai/app-yotei#save-calendar-event (and, for a recurring request, a Yotei
 ;   RecurrenceRule through set-recurrence-rule). Chosei never copies the event type.
@@ -243,7 +243,7 @@
     (:params [:cinv/invitation-id :cinv/request-id :cinv/channel :cinv/destination-digest :cinv/consent-scope :cinv/consent-record-digest :cinv/sent-at :cinv/actor-kind])
     (:restrict {:cinv/channel ["share-link" "external-send"] :cinv/consent-scope ["explicit-per-operation" "owner-only"] :cinv/actor-kind ["human"]})
     (:consent-rule "KOTOBA-164")
-    (:meaning "chosei.invitation.send: external transmission, admitted only by the KOTOBA-164 consent-scope evaluation in osdk/consent.mts."))
+    (:meaning "chosei.invitation.send: external transmission, admitted only by the canonical consent broker in ui/src/consent.ts."))
 
   (action :chosei/revoke-chosei-invitation
     (:osdk-kind :modify) (:object :chosei/ChoseiInvitation) (:display-name "案内を取り消す")
@@ -275,7 +275,7 @@
     (:params [:crem/reminder-id :crem/request-id :crem/channel :crem/recipient-count :crem/consent-record-digest :crem/consent-expires-at :crem/owner-confirmed :crem/sent-at :crem/actor-kind])
     (:optional [:crem/consent-record-digest :crem/consent-expires-at])
     (:consent-rule "KOTOBA-164")
-    (:meaning "chosei.reminder.send: remind the participants who have not answered every active slot, before the deadline. Consent-gated (osdk/consent.mts)."))
+    (:meaning "chosei.reminder.send: remind the participants who have not answered every active slot, before the deadline. Consent-gated (ui/src/consent.ts)."))
 
   (action :chosei/delete-answer-reminder
     (:osdk-kind :delete) (:object :chosei/ChoseiReminder) (:display-name "催促記録を削除する")

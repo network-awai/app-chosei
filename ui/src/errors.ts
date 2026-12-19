@@ -1,4 +1,4 @@
-// Rule codes from osdk/domain-rules.mts, osdk/chosei-rules.mts and osdk/ontology-runtime.mts, in everyday Japanese.
+// Rule codes from osdk/domain-rules.mts and osdk/ontology-runtime.mts, in everyday Japanese.
 const TEXT: Record<string, string> = {
   "CHOSEI_REQUEST_NOT_FOUND": "日程調整が見つかりません。",
   "CHOSEI_REQUEST_CANCELLED": "取り消された日程調整は変更できません。",
