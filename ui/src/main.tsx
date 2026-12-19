@@ -1,10 +1,11 @@
-import "../vendor/awai-ui/awai-ui.css";
+import "@osdk/react-components/styles.css";
+import "@awai/ui/style.css";
+import "../vendor/awai-ui/kotoba-client-consent.css";
 import "./awai-osdk/kit.css";
 import "./styles/chosei.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App.js";
-import { AwaiProvider } from "./awai-osdk/osdk.js";
 import { createHost } from "./awai-osdk/host.js";
 import { createChoseiEngine, ME } from "./runtime.js";
 
@@ -14,8 +15,6 @@ document.documentElement.classList.add("awai-ui");
 const engine = createChoseiEngine({ storage: globalThis.localStorage });
 createRoot(rootEl).render(
   <StrictMode>
-    <AwaiProvider client={engine.createClient()} engine={engine} host={createHost()} me={ME}>
-      <App />
-    </AwaiProvider>
+    <App client={engine.createClient()} engine={engine} host={createHost()} me={ME} />
   </StrictMode>,
 );

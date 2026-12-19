@@ -28,6 +28,12 @@
       ],
       "@osdk/api": [
         "./node_modules/@osdk/api"
+      ],
+      "@awai/ui/react": [
+        "./vendor/awai-ui/react/index.d.ts"
+      ],
+      "@awai/ui/style.css": [
+        "./vendor/awai-ui/awai-ui.css"
       ]
     },
     "types": [
@@ -36,8 +42,12 @@
     ]
   },
   "include": [
-    "src/**/*.ts",
-    "src/**/*.tsx",
+    "src/App.tsx",
+    "src/main.tsx",
+    "src/ChoseiScreen.tsx",
+    "src/consent.ts",
+    "src/awai-osdk/**/*.ts",
+    "src/awai-osdk/**/*.tsx",
     "test/unit/**/*.ts",
     "test/unit/**/*.tsx"
   ]
