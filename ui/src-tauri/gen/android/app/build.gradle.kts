@@ -21,6 +21,7 @@ android {
     compileSdk = 37
     ndkVersion = "27.0.12077973"
     namespace = appId
+    sourceSets.getByName("main").java.srcDir("../../../../../../packages/awai-system-bars/android")
     defaultConfig {
         manifestPlaceholders["usesCleartextTraffic"] = "false"
         applicationId = appId

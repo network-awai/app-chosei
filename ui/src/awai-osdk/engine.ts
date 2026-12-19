@@ -45,11 +45,14 @@ export interface RuntimeQuery {
 export interface WireMetadata {
   ontology?: { apiName?: string; rid?: string; displayName?: string; description?: string };
   objectTypes: Record<string, { objectType: { apiName: string; primaryKey: string; titleProperty?: string; properties: Record<string, unknown> }; linkTypes: Array<{ apiName: string; objectTypeApiName: string; cardinality: string }> }>;
-  actionTypes: Record<string, unknown>;
+  actionTypes: Record<string, any>;
 }
 /** The IR link definitions (osdk/ontology.json), used to traverse links between stored objects. */
 interface IrLinks {
-  ontology: { linkTypes?: Record<string, { linkType: { definition: { type: string; oneToMany?: { objectTypeRidOneSide: string; objectTypeRidManySide: string; oneToManyLinkMetadata: { apiName: string }; manyToOneLinkMetadata: { apiName: string }; oneSidePrimaryKeyToManySidePropertyMapping: Array<{ from: { apiName: string }; to: { apiName: string } }> } } } }> };
+  ontology: {
+    linkTypes?: Record<string, { linkType: { definition: { type: string; oneToMany?: { objectTypeRidOneSide: string; objectTypeRidManySide: string; oneToManyLinkMetadata: { apiName: string }; manyToOneLinkMetadata: { apiName: string }; oneSidePrimaryKeyToManySidePropertyMapping: Array<{ from: { apiName: string }; to: { apiName: string } }> } } } }>;
+    actionTypes?: Record<string, { actionType: { actionTypeLogic?: { logic?: { rules?: Array<{ addObjectRule?: { objectTypeId?: string } }> } } } }>;
+  };
 }
 
 export interface EngineConfig {
@@ -411,8 +414,39 @@ export class LocalOntologyEngine {
         return json(meta.objectType);
       }
       if (method === "GET" && seg[0] === "actionTypes") {
-        const meta = cfg.metadata.actionTypes[seg[1] ?? ""];
-        return meta ? json(meta) : notFound("ActionTypeNotFound");
+        const key = seg[1] ?? "";
+        const meta = cfg.metadata.actionTypes[key] as { apiName?: string; description?: string; displayName?: string; rid?: string; parameters?: Record<string, any> } | undefined;
+        if (!meta) return notFound("ActionTypeNotFound");
+        // The generated 2.96 Action definitions are wire-compatible with @osdk/client 2.101.
+        // Expose the ActionTypeV2 envelope that the 2.101 client converts into its ActionDefinition.
+        const actionLogic = cfg.ir.ontology.actionTypes?.[key]?.actionType?.actionTypeLogic;
+        const v2Parameters = Object.fromEntries(Object.entries(meta.parameters ?? {}).map(([name, p]: [string, any]) => {
+          const raw = p.dataType?.type ?? p.type ?? "string";
+          const subType = p.dataType?.subType?.type;
+          const dataType = raw === "array" ? { type: "array", subType: { type: subType ?? "string" } } : { type: raw };
+          return [name, {
+            dataType,
+            description: p.description ?? "",
+            displayName: p.displayName ?? name,
+            required: Boolean(p.required),
+            typeClasses: p.typeClasses ?? [],
+          }];
+        }));
+        const operations = actionLogic?.logic?.rules?.map((rule: { addObjectRule?: { objectTypeId?: string } }) => ({
+          type: "createObject",
+          objectTypeApiName: rule.addObjectRule?.objectTypeId,
+        })) ?? [];
+        const responseBody = {
+          apiName: key,
+          description: meta.description ?? "",
+          displayName: meta.displayName ?? key,
+          rid: meta.rid ?? `ri.awai.local.action.${key}`,
+          status: "ACTIVE",
+          parameters: v2Parameters,
+          operations,
+          modifiedEntities: Object.fromEntries(operations.map((op: { objectTypeApiName?: string }) => [op.objectTypeApiName, { created: true, modified: false }])),
+        };
+        return json(responseBody);
       }
       if (method === "GET" && seg[0] === "queryTypes") {
         const q = cfg.queries[seg[1] ?? ""];
@@ -451,6 +485,10 @@ export class LocalOntologyEngine {
         const validateOnly = body.options?.mode === "VALIDATE_ONLY";
         const edits: Array<{ type: string; objectType: string; primaryKey: string }> = [];
         for (const params of requests) {
+          const executionMode = typeof params.executionMode === "string" ? params.executionMode : undefined;
+          if (executionMode && executionMode !== (validateOnly ? "VALIDATE_ONLY" : "VALIDATE_AND_EXECUTE")) {
+            return json({ validation: { result: "INVALID", submissionCriteria: [{ result: "INVALID", configuredFailureMessage: "実行モードが受領書と合いません。" }], parameters: {}, code: "EXECUTION_MODE_MISMATCH" } });
+          }
           const r = validateOnly ? this.validate(apiName, params) : this.execute(apiName, params);
           if (!r.ok) {
             const message = cfg.describeError ? cfg.describeError(r.code) : r.code;

@@ -1,5 +1,4 @@
 import { render } from "@testing-library/react";
-import { AwaiProvider } from "../../src/awai-osdk/osdk.js";
 import { createTestHost } from "../../src/awai-osdk/host.js";
 import { App } from "../../src/App.js";
 import { createChoseiEngine, ME } from "../../src/runtime.js";
@@ -13,10 +12,6 @@ export function renderChosei(opts: { storage?: ReturnType<typeof memoryStorage>;
   const storage = opts.storage ?? memoryStorage();
   const engine = createChoseiEngine({ storage });
   const host = opts.host ?? createTestHost({ person: { personId: "person-test-hinata", label: "日向さん" } });
-  const utils = render(
-    <AwaiProvider client={engine.createClient()} engine={engine} host={host} me={ME}>
-      <App />
-    </AwaiProvider>,
-  );
+  const utils = render(<App client={engine.createClient()} engine={engine} host={host} me={ME} />);
   return { ...utils, engine, host, storage };
 }

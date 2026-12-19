@@ -5,7 +5,7 @@ import android.os.Bundle
 import android.view.View
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
+import network.awai.systembars.SystemBars
 import kotlin.math.max
 
 // Android 15 draws apps edge to edge (targetSdk 35+) and the WebView reports no
@@ -22,7 +22,7 @@ class MainActivity : TauriActivity() {
       view.setPadding(bars.left, bars.top, bars.right, max(bars.bottom, ime.bottom))
       insets
     }
-    applySystemBarAppearance(resources.configuration)
+    SystemBars.applyForUiMode(this, resources.configuration)
     ViewCompat.requestApplyInsets(content)
   }
 
@@ -30,21 +30,6 @@ class MainActivity : TauriActivity() {
   // instead of recreating the activity.
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
-    applySystemBarAppearance(newConfig)
-  }
-
-  // The bars are drawn over the decor view, so set its colour to the page's
-  // background (#ffffff light / #14110f dark), with dark icons in light mode and
-  // light icons in dark mode.
-  private fun applySystemBarAppearance(config: Configuration) {
-    val light = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) != Configuration.UI_MODE_NIGHT_YES
-    window.decorView.setBackgroundColor(if (light) 0xFFFFFFFF.toInt() else 0xFF14110F.toInt())
-    // The 3-button navigation scrim does not follow a live theme switch; without
-    // this the decor colour shows through it.
-    if (android.os.Build.VERSION.SDK_INT >= 29) window.isNavigationBarContrastEnforced = false
-    WindowInsetsControllerCompat(window, findViewById(android.R.id.content)).apply {
-      isAppearanceLightStatusBars = light
-      isAppearanceLightNavigationBars = light
-    }
+    SystemBars.applyForUiMode(this, newConfig)
   }
 }
