@@ -12,7 +12,8 @@ import { createChoseiEngine, ME } from "./runtime.js";
 const rootEl = document.getElementById("root");
 if (!rootEl) throw new Error("Missing #root mount point");
 document.documentElement.classList.add("awai-ui");
-const engine = createChoseiEngine({ storage: globalThis.localStorage });
+const mcpStorage = (globalThis as { __choseiMcpStorage?: { storage?: Pick<Storage, "getItem" | "setItem"> } }).__choseiMcpStorage?.storage;
+const engine = createChoseiEngine({ storage: mcpStorage ?? globalThis.localStorage });
 createRoot(rootEl).render(
   <StrictMode>
     <App client={engine.createClient()} engine={engine} host={createHost()} me={ME} />
