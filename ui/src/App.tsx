@@ -21,6 +21,14 @@ export function App({ client, engine, host, me }: AppProps) {
     <OsdkThemeProvider defaultTheme="system">
       <OsdkProvider client={client}>
         <AwaiProvider client={client} engine={engine} host={host} me={me}>
+          {engine.journalUnreadable ? (
+            <div className="awai-status" role="alert">
+              <span>保存内容を読めません。元のデータは保持し、上書きを停止しました。</span>
+              <button type="button" className="awai-button awai-button--text" onClick={() => window.location.reload()}>
+                再読み込みする
+              </button>
+            </div>
+          ) : null}
           <ChoseiScreen />
         </AwaiProvider>
       </OsdkProvider>
