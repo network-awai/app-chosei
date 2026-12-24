@@ -98,7 +98,6 @@ function ChoseiStateView({ state }: { state: ScreenState }) {
     <Container className="chosei-shell" data-state={state}>
       <Stack>
         <Heading level={1}>調整</Heading>
-        <Status>{state}</Status>
         <Card>
           <Heading level={2}>{copy.title}</Heading>
           <p>{copy.detail}</p>
@@ -234,7 +233,6 @@ function ChoseiWorkspace() {
       <Container className="chosei-shell awai-native-host" data-state="empty">
         <Stack>
           <Heading level={1}>調整</Heading>
-          <Status>empty</Status>
           <Card>
             <Heading level={2}>日程調整はまだありません。</Heading>
             <p>最初の日程調整を作ると、ここに表示されます。</p>
@@ -251,7 +249,7 @@ function ChoseiWorkspace() {
     <Container className="chosei-shell awai-native-host" data-state={state}>
       <Stack>
         <Heading level={1}>調整</Heading>
-        <Status>{state}</Status>
+        {state === "loading" ? <Status>読み込んでいます。</Status> : null}
         <div className="chosei-toolbar">
           <ActionButton variant="primary" onClick={() => setEditorOpen(true)} disabled={create.isPending}>日程調整を作る</ActionButton>
           <Button variant="text" onClick={() => void requests.refetch()}>再読み込み</Button>
