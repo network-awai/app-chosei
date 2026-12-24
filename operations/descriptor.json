@@ -6,7 +6,7 @@
   "app": {
     "appId": "network.awai.chosei",
     "title": "Chosei",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Find a time that suits everyone: requests, candidate slots, availability, and decisions stay on this device."
   },
   "screen": {
