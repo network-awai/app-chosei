@@ -36,7 +36,7 @@ const open = (d: Device) => openJournal(STORAGE_KEY, d.local, d.invoke);
 const restart = async (d: Device) => createChoseiEngine(await open(d));
 
 /** The buttons are drawn again once the first load is done. */
-const ready = () => waitFor(() => expect(screen.queryByText("loading")).toBeNull());
+const ready = () => waitFor(() => expect(screen.queryByText("読み込んでいます。")).toBeNull());
 const SAVED = ["読書会"];
 const saved = (engine: Engine) => engine.view.list("ChoseiRequest").map((r) => r.title);
 async function tap() {
