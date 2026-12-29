@@ -1,0 +1,17 @@
+[package]
+name = "chosei-rules"
+version = "0.2.0"
+edition = "2021"
+description = "Pure deterministic Chosei scheduling rules kernel (AWAI-4770 restricted-wasm-v1). Zero dependencies, zero imports."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# panic=abort is passed via RUSTFLAGS during the wasm32-unknown-unknown release build.
+# Setting it here for dev would break `cargo test` (needs unwind).

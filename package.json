@@ -5,6 +5,11 @@
   "type": "module",
   "scripts": {
     "test": "pnpm --dir ui test",
+    "test:wasm": "node --test test/chosei-rules-wasm.test.mts",
+    "test:osdk": "pnpm --dir osdk run check",
+    "typecheck": "pnpm --dir ui run typecheck && pnpm --dir osdk run typecheck",
+    "wasm:build": "node scripts/chosei-wasm.mts build",
+    "wasm:verify": "node scripts/chosei-wasm.mts verify",
     "build": "pnpm --dir ui build"
   },
   "dependencies": {

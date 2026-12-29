@@ -1,0 +1,42 @@
+{
+  "schema": "kotoba.mcp-app.wasm-module.v1",
+  "appId": "network.awai.chosei",
+  "appVersion": "0.2.0",
+  "profile": "restricted-wasm-v1",
+  "target": "wasm32-unknown-unknown",
+  "artifactPath": "wasm/chosei-rules.wasm",
+  "sha256": "28ba14e3e9aa48a483665925be06ac976d8fe2eca9d5f2d7dd2309ecbafd5930",
+  "byteLength": 1558,
+  "imports": [],
+  "exports": [
+    "add_slot_judgment",
+    "answer_judgment",
+    "answers_open",
+    "compare_slot_tally",
+    "deadline_extension_valid",
+    "deadline_valid",
+    "decision_judgment",
+    "duration_valid",
+    "has_next_page",
+    "next_revision",
+    "quorum_met",
+    "read_default_limit",
+    "read_limit_clamp",
+    "read_max_limit",
+    "recurrence_valid",
+    "reminder_cooldown_ok",
+    "request_transition_valid",
+    "revision_judgment",
+    "slot_capacity_limit",
+    "slot_score",
+    "slot_valid",
+    "slots_overlap",
+    "text_length_valid"
+  ],
+  "budgets": {
+    "maxBytes": 65536,
+    "maxMemoryPages": 1
+  },
+  "uiResourceUri": "ui://network.awai.chosei/app",
+  "paritySource": "osdk/chosei-rules.mts"
+}
