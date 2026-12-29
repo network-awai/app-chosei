@@ -8,6 +8,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "
 import { homedir, platform } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import ir from "../osdk/ontology.json" with { type: "json" };
+import wasmManifest from "./wasm-manifest.json" with { type: "json" };
 import { createOntologyStore, runQuery } from "../osdk/ontology-runtime.mts";
 import { RULES } from "../osdk/domain-rules.mts";
 import { QUERY_TYPES } from "../osdk/functions.mts";
@@ -28,6 +29,14 @@ export const APP = Object.freeze({
   resourceUri: descriptor.screen.resourceUri,
 });
 export const app = APP;
+/** AWAI-4770 restricted-wasm-v1 kernel metadata. Non-breaking addition:
+ * the loader (osdk/chosei-rules-wasm.mts) only reads this manifest, and no
+ * existing export name, signature, or behavior changes. */
+export const wasmRuntime = Object.freeze({
+  manifest: wasmManifest,
+  resourceUri: APP.resourceUri,
+  artifactPath: "wasm/chosei-rules.wasm",
+});
 export const screens = [{
   ...descriptor.screen,
   html: () => buildScreen("mcp"),
